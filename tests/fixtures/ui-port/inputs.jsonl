@@ -1,0 +1,27 @@
+{"fn": "GetSSHFieldDefault", "args": ["Port"]}
+{"fn": "GetSSHFieldDefault", "args": ["User"]}
+{"fn": "GetSSHFieldDefault", "args": ["ConnectTimeout"]}
+{"fn": "GetSSHFieldDefault", "args": ["ConnectionAttempts"]}
+{"fn": "GetSSHFieldDefault", "args": ["IPQoS"]}
+{"fn": "GetSSHFieldDefault", "args": ["StrictHostKeyChecking"]}
+{"fn": "GetSSHFieldDefault", "args": ["FingerprintHash"]}
+{"fn": "GetSSHFieldDefault", "args": ["IdentityAgent"]}
+{"fn": "GetSSHFieldDefault", "args": ["NonExistent"]}
+{"fn": "GetSSHFieldDefaultWithFallback", "args": ["Port", "2222"]}
+{"fn": "GetSSHFieldDefaultWithFallback", "args": ["UnknownField", "custom"]}
+{"fn": "GetFieldPlaceholder", "args": ["Alias"]}
+{"fn": "GetFieldPlaceholder", "args": ["Host"]}
+{"fn": "GetFieldPlaceholder", "args": ["Port"]}
+{"fn": "GetFieldPlaceholder", "args": ["User"]}
+{"fn": "GetFieldPlaceholder", "args": ["ConnectTimeout"]}
+{"fn": "GetFieldPlaceholder", "args": ["ServerAliveInterval"]}
+{"fn": "GetFieldPlaceholder", "args": ["Keys"]}
+{"fn": "GetFieldPlaceholder", "args": ["Tags"]}
+{"fn": "GetFieldPlaceholder", "args": ["ProxyJump"]}
+{"fn": "GetFieldPlaceholder", "args": ["LocalForward"]}
+{"fn": "GetFieldPlaceholder", "args": ["BindAddress"]}
+{"fn": "GetFieldPlaceholder", "args": ["Ciphers"]}
+{"fn": "GetFieldPlaceholder", "args": ["Unknown"]}
+{"fn": "GetFieldsByCategory", "args": ["Debugging"]}
+{"fn": "GetFieldsByCategory", "args": ["Cryptography"]}
+{"fn": "GetFieldsByCategory", "args": ["UnknownCategory"]}

@@ -1,0 +1,115 @@
+//! Keys screen (`K`): move, filter, add a host from a key, generate, copy the
+//! public key, `ssh-add`.
+
+use crossterm::event::{KeyCode, KeyEvent};
+
+use crate::ui::server_form::ServerFormMode;
+
+use super::super::help::HelpState;
+use super::super::keys::{KeysState, alias_from_key_name};
+use super::super::state::{AppState, ScreenMode};
+use super::server_form::copy_pubkey;
+use super::{Effect, Step, SuspendTask};
+
+pub fn handle(app: &mut AppState, keys: &mut KeysState, key: KeyEvent) -> Step {
+    if keys.filtering {
+        match key.code {
+            KeyCode::Esc => {
+                keys.filter.clear();
+                keys.filtering = false;
+                keys.idx = 0;
+            }
+            KeyCode::Enter => keys.filtering = false,
+            KeyCode::Backspace => {
+                keys.filter.pop();
+                keys.idx = 0;
+            }
+            KeyCode::Up => keys.move_by(-1),
+            KeyCode::Down => keys.move_by(1),
+            KeyCode::Char(c) => {
+                keys.filter.push(c);
+                keys.idx = 0;
+            }
+            _ => {}
+        }
+        return (None, Effect::None);
+    }
+    let next = match key.code {
+        KeyCode::Esc if !keys.filter.is_empty() => {
+            keys.filter.clear();
+            keys.idx = 0;
+            None
+        }
+        KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('K') => Some(app.close_keys()),
+        KeyCode::Char('/') => {
+            keys.filtering = true;
+            None
+        }
+        KeyCode::Char('?') => Some(ScreenMode::Help(HelpState {
+            keys: Some(keys.clone()),
+            ..Default::default()
+        })),
+        KeyCode::Up | KeyCode::Char('k') => {
+            keys.move_by(-1);
+            None
+        }
+        KeyCode::Down | KeyCode::Char('j') => {
+            keys.move_by(1);
+            None
+        }
+        KeyCode::PageUp => {
+            keys.move_by(-10);
+            None
+        }
+        KeyCode::PageDown => {
+            keys.move_by(10);
+            None
+        }
+        KeyCode::Home => {
+            keys.idx = 0;
+            None
+        }
+        KeyCode::End => {
+            keys.select_last();
+            None
+        }
+        KeyCode::Enter | KeyCode::Char('a') => keys.selected().cloned().map(|k| {
+            let servers = app.all_servers.clone();
+            let alias = alias_from_key_name(k.name(), &servers);
+            let mut mode = app.server_form(ServerFormMode::Add, None);
+            if let ScreenMode::ServerForm(form) = &mut mode {
+                form.prefill_key(&k.path, alias.as_deref());
+            }
+            app.keys_return = Some(k.path);
+            mode
+        }),
+        KeyCode::Char('g') => {
+            let mut mode = app.server_form(ServerFormMode::Add, None);
+            if let ScreenMode::ServerForm(form) = &mut mode {
+                form.start_key_gen();
+            }
+            app.keys_return = Some(String::new());
+            Some(mode)
+        }
+        KeyCode::Char('y') => {
+            if let Some(k) = keys.selected() {
+                let path = k.path.clone();
+                copy_pubkey(app, &path);
+            }
+            None
+        }
+        KeyCode::Char('s') => {
+            if let Some(k) = keys.selected() {
+                return (
+                    None,
+                    Effect::Suspend(SuspendTask::SshAdd {
+                        key: k.path.clone(),
+                    }),
+                );
+            }
+            None
+        }
+        _ => None,
+    };
+    (next, Effect::None)
+}

@@ -1,0 +1,1 @@
+Error: sshhelm needs an interactive terminal (stdin and stdout must be a TTY)

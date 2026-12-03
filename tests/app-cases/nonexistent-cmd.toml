@@ -1,0 +1,5 @@
+bin.name = "sshhelm"
+args = ["nonexistent-cmd"]
+env.add.HOME = "/tmp/sshhelm_app_case"
+status.code = 1
+fs.sandbox = true

@@ -1,0 +1,1925 @@
+## start
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## down
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev ─────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       dev                        │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## down
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ db (1)                             ││ Host      192.168.1.5                │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      me                         │
+│ ▾ dev (1)                            ││ Port      22                         │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ prod (2)                           ││ Source    -                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Last SSH  never                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## up
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev ─────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       dev                        │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## up wrap
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## up wrap
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db ──────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       db                         │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## sort field
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db ──────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       db                         │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Sort: Last SSH ↑
+## sort reverse
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db ──────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       db                         │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Sort: Last SSH ↓
+## search
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db ──────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       db                         │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / ▏ ─────────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## type d
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / d▏ ────────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## type e
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / de▏ ───────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## backspace
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / d▏ ────────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## leave search
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## tags
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01 ┌ Tags · db-01 ────────────────────────────────────────┐           │
+│   ◦ web-01│ Tags  prod, db▏                                      │           │
+│ ▾ web (1) │ comma-separated · `prod` asks before ssh / edit      │ssh / edit │
+│   ◦ web-01│                                                      │           │
+│ ▾ Untagged│ ⏎ save · Ctrl+U clear · Esc cancel                   │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type ,
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01 ┌ Tags · db-01 ────────────────────────────────────────┐           │
+│   ◦ web-01│ Tags  prod, db,▏                                     │           │
+│ ▾ web (1) │ comma-separated · `prod` asks before ssh / edit      │ssh / edit │
+│   ◦ web-01│                                                      │           │
+│ ▾ Untagged│ ⏎ save · Ctrl+U clear · Esc cancel                   │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type x
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db]                │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01 ┌ Tags · db-01 ────────────────────────────────────────┐           │
+│   ◦ web-01│ Tags  prod, db,x▏                                    │           │
+│ ▾ web (1) │ comma-separated · `prod` asks before ssh / edit      │ssh / edit │
+│   ◦ web-01│                                                      │           │
+│ ▾ Untagged│ ⏎ save · Ctrl+U clear · Esc cancel                   │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## save tags
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Tags updated
+## forward
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│ ▶ Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port                                                   │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -L port:host:host_port db-01                         │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type right
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│ ▶ Type      ‹ Remote ›                                   │         │
+│ ▾ prod (│   Port                                                   │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -R port:host:host_port db-01                         │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type left
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│ ▶ Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port                                                   │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -L port:host:host_port db-01                         │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## field port
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│ ▶ Port      ▏                                            │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -L port:host:host_port db-01                         │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type 8
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│ ▶ Port      8▏                                           │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## type a
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│ ▶ Port      8a▏                                          │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid port: invalid port number                        │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## bad port
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│ ▶ Port      8a▏                                          │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid port: invalid port number                        │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid port: invalid port number
+## backspace
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│ ▶ Port      8▏                                           │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid port: invalid port number
+## field host
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│ ▶ Host      localhost▏                                   │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid port: invalid port number
+## type !
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│ ▶ Host      localhost!▏                                  │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host: '!' is not allowed in a hostname           │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid port: invalid port number
+## bad host
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│ ▶ Host      localhost!▏                                  │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host: '!' is not allowed in a hostname           │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host: '!' is not allowed in a hostname
+## backspace
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│ ▶ Host      localhost▏                                   │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host: '!' is not allowed in a hostname
+## no host port
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│ ▶ Host      localhost▏                                   │         │
+│   ◦ web-│   Host port                                              │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host port: required
+## field host port
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│ ▶ Host port ▏                                            │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ Invalid host port: required                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host port: required
+## type 2
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│ ▶ Host port 2▏                                           │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -L 8:localhost:2 db-01                               │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host port: required
+## type 2
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)┌ Port forward · db-01 ────────────────────────────────────┐         │
+│   ◦ web-│   Type      ‹ Local ›                                    │         │
+│ ▾ prod (│   Port      8                                            │         │
+│   … db-0│   Host      localhost                                    │         │
+│   ◦ web-│ ▶ Host port 22▏                                          │         │
+│ ▾ web (1│   Bind      optional                                     │h / edit │
+│   ◦ web-│   Mode      ‹ Only forward ›                             │         │
+│ ▾ x (1) │                                                          │         │
+│   … db-0│ ssh -L 8:localhost:22 db-01                              │         │
+│ ▾ Untagg│                                                          │         │
+│   … bast│ ⏎ start · ↑↓ field · ←→ change · Esc cancel              │         │
+│         └──────────────────────────────────────────────────────────┘         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Invalid host port: required
+## start forward
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)┌──────────────────── PROD · db-01 ────────────────────┐           │
+│   … db-01 │                   ⚠ PRODUCTION HOST                  │           │
+│   ◦ web-01│                                                      │           │
+│ ▾ web (1) │            Start port forwarding to db-01?           │ssh / edit │
+│   ◦ web-01│                postgres@10.0.0.2:5432                │           │
+│ ▾ x (1)   │                                                      │           │
+│   … db-01 │                y continue · Esc cancel               │           │
+│ ▾ Untagged└──────────────────────────────────────────────────────┘           │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## confirm prod
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## field mode
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## field mode
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db ──────────────────────────────────┐
+│ ▾ db (1)                             ││ Hosts     1                          │
+│   … db-01    10.0.0.2             Ⓕ  ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ dev (1)                            ││ Tag       db                         │
+│   … dev-box  192.168.1.5             ││                                      │
+│ ▾ eu (1)                             ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (2)                           ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## mode toggle
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## cancel forward
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## delete
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)  ┌──────────────────── Delete db-01 ────────────────────┐9          │
+│   ◦ web-01│                   ⚠ PRODUCTION HOST                  │           │
+│ ▾ prod (2)│                                                      │           │
+│   … db-01 │                     Delete db-01?                    │           │
+│   ◦ web-01│                postgres@10.0.0.2:5432                │           │
+│ ▾ web (1) │                                                      │ssh / edit │
+│   ◦ web-01│   The config is backed up before the Host block is   │           │
+│ ▾ x (1)   │                       removed.                       │           │
+│   … db-01 │                                                      │           │
+│ ▾ Untagged│                 d delete · Esc cancel                │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## cancel delete
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)                             ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [prod] [db] [x]            │
+│ ▾ prod (2)                           ││ Forwards  Ⓕ active                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ web (1)                            ││ ⚠ PROD host · asks before ssh / edit │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ x (1)                              ││                                      │
+│   … db-01    10.0.0.2             Ⓕ  ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## delete
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)  ┌──────────────────── Delete db-01 ────────────────────┐9          │
+│   ◦ web-01│                   ⚠ PRODUCTION HOST                  │           │
+│ ▾ prod (2)│                                                      │           │
+│   … db-01 │                     Delete db-01?                    │           │
+│   ◦ web-01│                postgres@10.0.0.2:5432                │           │
+│ ▾ web (1) │                                                      │ssh / edit │
+│   ◦ web-01│   The config is backed up before the Host block is   │           │
+│ ▾ x (1)   │                       removed.                       │           │
+│   … db-01 │                                                      │           │
+│ ▾ Untagged│                 d delete · Esc cancel                │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## enter ignored
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ db-01 ───────────────────────────────┐
+│ ▾ db (1)                             ││ Host      10.0.0.2                   │
+│   … db-01    10.0.0.2             Ⓕ  ││ User      postgres                   │
+│ ▾ dev (1)                            ││ Port      5432                       │
+│   … dev-box  192.168.1.5             ││ Ping      … not checked · g ping     │
+│ ▾ eu (1)  ┌──────────────────── Delete db-01 ────────────────────┐9          │
+│   ◦ web-01│                   ⚠ PRODUCTION HOST                  │           │
+│ ▾ prod (2)│                                                      │           │
+│   … db-01 │                     Delete db-01?                    │           │
+│   ◦ web-01│                postgres@10.0.0.2:5432                │           │
+│ ▾ web (1) │                                                      │ssh / edit │
+│   ◦ web-01│   The config is backed up before the Host block is   │           │
+│ ▾ x (1)   │                       removed.                       │           │
+│   … db-01 │                                                      │           │
+│ ▾ Untagged│                 d delete · Esc cancel                │           │
+│   … bastio└──────────────────────────────────────────────────────┘           │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## confirm delete
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## add form
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││▶ Alias   _ required                  │
+│   … dev-box  192.168.1.5             ││  Host    required                    │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host <alias>                          │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## form esc
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## form esc
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## edit form
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Edit server · dev-box ───────────────┐
+│ ▾ dev (1)                            ││▶ Alias   dev-box_                    │
+│   … dev-box  192.168.1.5             ││  Host    192.168.1.5                 │
+│ ▾ eu (1)                             ││  User    me                          │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     ~/.ssh/id_ed25519         › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    dev                         │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      │└──────────────────────────────────────┘
+│                                      │┌ Preview · approx., comments kept ────┐
+│                                      ││Host dev-box                          │
+│                                      ││  HostName 192.168.1.5                │
+│                                      ││  User me                             │
+│                                      ││  IdentityFile ~/.ssh/id_ed25519      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## form esc
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## form esc
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## noop
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## view by file
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by file ─ v ───────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ (unknown file) (3)                 ││ Host      192.168.1.5                │
+│   … bastion  1.2.3.4                 ││ User      me                         │
+│   … dev-box  192.168.1.5             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│                                      ││ Key       ~/.ssh/id_ed25519          │
+│                                      ││ Tags      [dev]                      │
+│                                      ││ Source    -                          │
+│                                      ││ Last SSH  never                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by tag  : commands  ? help  q quit
+## view by tag
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## to group
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev ─────────────────────────────────┐
+│ ▾ dev (1)                            ││ Hosts     1                          │
+│   … dev-box  192.168.1.5             ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ eu (1)                             ││ Tag       dev                        │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (1)                           ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## fold group
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev ─────────────────────────────────┐
+│ ▸ dev (1)                            ││ Hosts     1                          │
+│ ▾ eu (1)                             ││ Ping      ● 0 online  ·  ○ 0 down    │
+│   ◦ web-01   10.0.0.1 via jump       ││ Tag       dev                        │
+│ ▾ prod (1)                           ││                                      │
+│   ◦ web-01   10.0.0.1 via jump       ││ ⏎/Space fold · → open · ← close      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1 via jump       ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## unfold group
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev ─────────────────────────────────┐
+│ ▾ dev (1)                            ││ Hosts     1                          │
+│   … dev-box  192.168.1.5             ││ Ping      ● 0 online  ·  ○ 0 down    │
+│ ▾ eu (1)                             ││ Tag       dev                        │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ prod (1)                           ││ ⏎/Space fold · → open · ← close      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ web (1)                            ││                                      │
+│   ◦ web-01   10.0.0.1    via jump    ││                                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ fold  ←→ close/open  a add  v by file  : commands  ? help  q quit
+## first child
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## search
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / ▏ ─────────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## no match
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Details ─────────────────────────────┐
+│ No hosts match `z` · Esc to clear    ││ Nothing selected                     │
+│search                                ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└ / z▏ ────────────────────────────────┘└──────────────────────────────────────┘
+ type alias, host or tag  tag: tags only  ⏎ keep filter  Esc clear
+## clear search
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ dev-box ─────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      192.168.1.5                │
+│   … dev-box  192.168.1.5             ││ User      me                         │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       ~/.ssh/id_ed25519          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      [dev]                      │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (1)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit
+## quick add
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││▶ Alias   _ required                  │
+│   … dev-box  192.168.1.5             ││  Host    required                    │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host <alias>                          │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type n
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││▶ Alias   n_                          │
+│   … dev-box  192.168.1.5             ││  Host    required                    │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host n                                │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type e
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││▶ Alias   ne_                         │
+│   … dev-box  192.168.1.5             ││  Host    required                    │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host ne                               │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type w
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││▶ Alias   new_                        │
+│   … dev-box  192.168.1.5             ││  Host    required                    │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Unique name for this server           │
+│ ▾ Untagged (1)                       ││configuration used with 'ssh <alias>'.│
+│   … bastion  1.2.3.4                 ││                                      │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## next field
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││▶ Host    _ required                  │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Hostname or IP address of the remote  │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type 1
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││▶ Host    1_                          │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Hostname or IP address of the remote  │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 1                          │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type 0
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││▶ Host    10_                         │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Hostname or IP address of the remote  │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## bad host
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││▶ Host    10/_                        │
+│ ▾ eu (1)                             ││          ⚠ host contains invalid char│
+│   ◦ web-01   10.0.0.1    via jump    ││  User    default: current username   │
+│ ▾ prod (1)                           ││  Port    22 (default)                │
+│   ◦ web-01   10.0.0.1    via jump    ││  Key     agent / default keys      › │
+│ ▾ web (1)                            ││  Tags    comma-separated tags        │
+│   ◦ web-01   10.0.0.1    via jump    ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│ ▾ Untagged (1)                       ││Hostname or IP address of the remote  │
+│   … bastion  1.2.3.4                 ││server.                               │
+│   + (new host)                       │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10/                        │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## fix host
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││▶ Host    10_                         │
+│ ▾ eu (1)                             ││  User    default: current username   │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Hostname or IP address of the remote  │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## next field
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││  Host    10                          │
+│ ▾ eu (1)                             ││▶ User    _ default: current username │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Username to log in as on the remote   │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## type u
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││  Host    10                          │
+│ ▾ eu (1)                             ││▶ User    u_                          │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Username to log in as on the remote   │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││  User u                              │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## open advanced
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││  Host    10                          │
+│ ▾ eu (1)                             ││▶ User    u_                          │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▾ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││  Proxy & connection                  │
+│ ▾ Untagged (1)                       ││    ProxyJump                   e.g., │
+│   … bastion  1.2.3.4                 ││    ProxyCommand                e.g., │
+│   + (new host)                       ││    RemoteCommand               e.g., │
+│                                      ││    ConnectTimeout              second│
+│                                      ││    ConnectionAttempts          defaul│
+│                                      ││Username to log in as on the remote   │
+│                                      ││server.                               │
+│                                      │└──────────────────────────────────────┘
+│                                      │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││  User u                              │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## close advanced
+ sshhelm v1.2.3  ~/.ssh/config · 3 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ Add server ──────────────────────────┐
+│ ▾ dev (1)                            ││  Alias   new                         │
+│   … dev-box  192.168.1.5             ││  Host    10                          │
+│ ▾ eu (1)                             ││▶ User    u_                          │
+│   ◦ web-01   10.0.0.1    via jump    ││  Port    22 (default)                │
+│ ▾ prod (1)                           ││  Key     agent / default keys      › │
+│   ◦ web-01   10.0.0.1    via jump    ││  Tags    comma-separated tags        │
+│ ▾ web (1)                            ││▸ Advanced Ctrl+A · proxy, forwards, a│
+│   ◦ web-01   10.0.0.1    via jump    ││Username to log in as on the remote   │
+│ ▾ Untagged (1)                       ││server.                               │
+│   … bastion  1.2.3.4                 │└──────────────────────────────────────┘
+│   + (new host)                       │┌ Preview · added to ~/.ssh/config ────┐
+│                                      ││Host new                              │
+│                                      ││  HostName 10                         │
+│                                      ││  User u                              │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Ctrl+S save · Esc cancel · Ctrl+A advanced
+## save
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ new ─────────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      10                         │
+│   … dev-box  192.168.1.5             ││ User      u                          │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      -                          │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (2)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│   … new      10                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ Added new
+## keys
+ sshhelm v1.2.3  Keys · ~/.ssh (2)                             / filter  ? help
+┌ Keys ────────────────────────────────┐┌ id_ed25519 ──────────────────────────┐
+│▶ id_ed25519         ED25519    ● 3   ││ Type      ED25519 256                │
+│  work_rsa           RSA 3072     ◌   ││ SHA256    fakeEd25519fingerprint0000…│
+│                                      ││ Comment   test@sshhelm               │
+│                                      ││ Agent     ● loaded                   │
+│                                      ││ Used by   bastion, dev-box, web-01   │
+│                                      ││ File      ~/.ssh/id_ed25519          │
+│                                      ││                                      │
+│                                      ││ ⏎ new host with this key             │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎/a new host  g generate  y copy pubkey  s ssh-add  Esc back
+## keys down
+ sshhelm v1.2.3  Keys · ~/.ssh (2)                             / filter  ? help
+┌ Keys ────────────────────────────────┐┌ work_rsa ────────────────────────────┐
+│  id_ed25519         ED25519    ● 3   ││ Type      RSA 3072                   │
+│▶ work_rsa           RSA 3072     ◌   ││ SHA256    fakeRsaFingerprint11111111…│
+│                                      ││ Comment   test@sshhelm               │
+│                                      ││ Agent     not loaded · s ssh-add     │
+│                                      ││ Used by   no host                    │
+│                                      ││ File      ~/.ssh/work_rsa            │
+│                                      ││                                      │
+│                                      ││ ⏎ new host with this key             │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎/a new host  g generate  y copy pubkey  s ssh-add  Esc back
+## keys back
+ sshhelm v1.2.3  ~/.ssh/config · 4 hosts                       / search  ? help
+┌ Servers · by tag ─ v ────────────────┐┌ new ─────────────────────────────────┐
+│ ▾ dev (1)                            ││ Host      10                         │
+│   … dev-box  192.168.1.5             ││ User      u                          │
+│ ▾ eu (1)                             ││ Port      22                         │
+│   ◦ web-01   10.0.0.1    via jump    ││ Ping      … not checked · g ping     │
+│ ▾ prod (1)                           ││ Key       -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Tags      -                          │
+│ ▾ web (1)                            ││ Source    -                          │
+│   ◦ web-01   10.0.0.1    via jump    ││ Last SSH  never                      │
+│ ▾ Untagged (2)                       ││                                      │
+│   … bastion  1.2.3.4                 ││                                      │
+│   … new      10                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+│                                      ││                                      │
+└──────────────────────────────────────┘└──────────────────────────────────────┘
+ ⏎ ssh  a add  e edit  p pin  c copy cmd  v by file  : commands  ? help  q quit

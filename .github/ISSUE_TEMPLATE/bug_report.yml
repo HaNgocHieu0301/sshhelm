@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead. A screenshot or a copy of the screen helps.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Smallest ssh config that shows it
+      description: Replace real host names, IP addresses and user names.
+      render: sshconfig
+  - type: input
+    id: version
+    attributes:
+      label: sshhelm version
+      placeholder: output of `sshhelm --version`
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and terminal
+      placeholder: macOS 15, iTerm2 / Ubuntu 24.04, kitty…
+    validations:
+      required: true

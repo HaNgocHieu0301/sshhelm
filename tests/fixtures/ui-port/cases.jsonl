@@ -1,0 +1,189 @@
+{"args":["ab"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["tab\tseparated"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["😀é"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["İstanbul"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["😀"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":[".leading"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["hello world"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["  padded  "],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["abc"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ab﻿bom"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a.b.c"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ünïcödé"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a😀b😀c"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["emoji 👍🏽 mix"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":[":"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["日本語のテキスト"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["straße"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["straßehello world"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["héllo wörld"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["👍🏽 thumbs"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["日本語"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":[""],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["é"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ılık ırmak"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["👨‍👩‍👧 family"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a b"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a😀b"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["﻿bom"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a²b x½ y①"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["aⅠb Ⅻ"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["a𐐀b 𝐀bc"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["कि ٣٤"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":[":",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["😀","😀"],"fn":"GetSSHFieldDefaultWithFallback","ok":"😀"}
+{"args":["line1\nline2","İstanbul./x/**/*.json"],"fn":"GetSSHFieldDefaultWithFallback","ok":"İstanbul./x/**/*.json"}
+{"args":["trailing.",""],"fn":"GetSSHFieldDefaultWithFallback","ok":""}
+{"args":[".leading","emoji 👍🏽 mixemoji 👍🏽 mix"],"fn":"GetSSHFieldDefaultWithFallback","ok":"emoji 👍🏽 mixemoji 👍🏽 mix"}
+{"args":["./x/**/*.json","a😀b😀c"],"fn":"GetSSHFieldDefaultWithFallback","ok":"a😀b😀c"}
+{"args":[".leading","😀"],"fn":"GetSSHFieldDefaultWithFallback","ok":"😀"}
+{"args":["é","./x/**/*.json"],"fn":"GetSSHFieldDefaultWithFallback","ok":"./x/**/*.json"}
+{"args":["HELLOsrc/a/b.ts","emoji 👍🏽 mix"],"fn":"GetSSHFieldDefaultWithFallback","ok":"emoji 👍🏽 mix"}
+{"args":["ab","  padded  a😀b😀c"],"fn":"GetSSHFieldDefaultWithFallback","ok":"  padded  a😀b😀c"}
+{"args":["ΣΊΣΥΦΟΣ","{name} has {count} items"],"fn":"GetSSHFieldDefaultWithFallback","ok":"{name} has {count} items"}
+{"args":["key_name-1","  padded  ./x/**/*.json"],"fn":"GetSSHFieldDefaultWithFallback","ok":"  padded  ./x/**/*.json"}
+{"args":["a:b:c","😀"],"fn":"GetSSHFieldDefaultWithFallback","ok":"😀"}
+{"args":["Hello Worldab","HELLO"],"fn":"GetSSHFieldDefaultWithFallback","ok":"HELLO"}
+{"args":["a","abc"],"fn":"GetSSHFieldDefaultWithFallback","ok":"abc"}
+{"args":["é","emoji 👍🏽 mix"],"fn":"GetSSHFieldDefaultWithFallback","ok":"emoji 👍🏽 mix"}
+{"args":["ab","﻿bom"],"fn":"GetSSHFieldDefaultWithFallback","ok":"﻿bom"}
+{"args":["a.b.c","﻿bom"],"fn":"GetSSHFieldDefaultWithFallback","ok":"﻿bom"}
+{"args":["é","😀./x/**/*.json"],"fn":"GetSSHFieldDefaultWithFallback","ok":"😀./x/**/*.json"}
+{"args":["tab\tseparated",".leadinga"],"fn":"GetSSHFieldDefaultWithFallback","ok":".leadinga"}
+{"args":["héllo wörld",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["👍🏽 thumbs",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["日本語",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["é",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["İstanbul",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["straße",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["ılık ırmak",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["👨‍👩‍👧 family",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["a b",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["ΣΊΣΥΦΟΣ",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["a😀b",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["﻿bom",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["a²b x½ y①",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["aⅠb Ⅻ",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["a𐐀b 𝐀bc",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":["कि ٣٤",":"],"fn":"GetSSHFieldDefaultWithFallback","ok":":"}
+{"args":[":","héllo wörld"],"fn":"GetSSHFieldDefaultWithFallback","ok":"héllo wörld"}
+{"args":[":","👍🏽 thumbs"],"fn":"GetSSHFieldDefaultWithFallback","ok":"👍🏽 thumbs"}
+{"args":[":","日本語"],"fn":"GetSSHFieldDefaultWithFallback","ok":"日本語"}
+{"args":[":",""],"fn":"GetSSHFieldDefaultWithFallback","ok":""}
+{"args":[":","é"],"fn":"GetSSHFieldDefaultWithFallback","ok":"é"}
+{"args":[":","İstanbul"],"fn":"GetSSHFieldDefaultWithFallback","ok":"İstanbul"}
+{"args":[":","straße"],"fn":"GetSSHFieldDefaultWithFallback","ok":"straße"}
+{"args":[":","ılık ırmak"],"fn":"GetSSHFieldDefaultWithFallback","ok":"ılık ırmak"}
+{"args":[":","👨‍👩‍👧 family"],"fn":"GetSSHFieldDefaultWithFallback","ok":"👨‍👩‍👧 family"}
+{"args":[":","a b"],"fn":"GetSSHFieldDefaultWithFallback","ok":"a b"}
+{"args":[":","ΣΊΣΥΦΟΣ"],"fn":"GetSSHFieldDefaultWithFallback","ok":"ΣΊΣΥΦΟΣ"}
+{"args":[":","a😀b"],"fn":"GetSSHFieldDefaultWithFallback","ok":"a😀b"}
+{"args":[":","﻿bom"],"fn":"GetSSHFieldDefaultWithFallback","ok":"﻿bom"}
+{"args":[":","a²b x½ y①"],"fn":"GetSSHFieldDefaultWithFallback","ok":"a²b x½ y①"}
+{"args":[":","aⅠb Ⅻ"],"fn":"GetSSHFieldDefaultWithFallback","ok":"aⅠb Ⅻ"}
+{"args":[":","a𐐀b 𝐀bc"],"fn":"GetSSHFieldDefaultWithFallback","ok":"a𐐀b 𝐀bc"}
+{"args":[":","कि ٣٤"],"fn":"GetSSHFieldDefaultWithFallback","ok":"कि ٣٤"}
+{"args":["tab\tseparated"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["Hello World"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["emoji 👍🏽 mix"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["é"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":[":key_name-1"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a:b:c"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["straße"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a.b.c"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["HELLO"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["İstanbulünïcödé"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a😀b😀c"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["hellons:key.path"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["é./x/**/*.json"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["ünïcödé"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":[".leading"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["trailing."],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["  padded  "],"fn":"GetFieldPlaceholder","ok":""}
+{"args":[""],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["key_name-1"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["héllo wörld"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["👍🏽 thumbs"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["日本語"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["İstanbul"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["ılık ırmak"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["👨‍👩‍👧 family"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a b"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a😀b"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["﻿bom"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a²b x½ y①"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["aⅠb Ⅻ"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["a𐐀b 𝐀bc"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["कि ٣٤"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["trailing."],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["  padded  "],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["😀.leading"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["hello world"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":[":"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["./x/**/*.json"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["ns:key.path"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["İstanbul"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["日本語のテキスト"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["abc"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["tab\tseparated"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["﻿bom"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["Hello World"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["HELLO"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a..b"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["hello"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["{name} has {count} items"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["tab\tseparatedtab\tseparated"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["aba:b:c"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a😀b😀c"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["héllo wörld"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["👍🏽 thumbs"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["日本語"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":[""],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["é"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["straße"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["ılık ırmak"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["👨‍👩‍👧 family"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a b"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a😀b"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a²b x½ y①"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["aⅠb Ⅻ"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["a𐐀b 𝐀bc"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":["कि ٣٤"],"fn":"GetFieldsByCategory","ok":[]}
+{"args":[],"fn":"GetAllCategories","ok":["Basic","Connection","Forwarding","Authentication","Multiplexing","Keep-Alive","Security","Debugging"]}
+{"args":[],"fn":"GetNetworkInterfaces","ok":["en0","lo0"]}
+{"args":[],"fn":"DefaultStatusText","ok":"[white]↑↓[-] Navigate  • [white]Enter[-] SSH  • [white]f[-] Forward  • [white]x[-] Stop Forward  • [white]c[-] Copy SSH  • [white]a[-] Add  • [white]e[-] Edit  • [white]g[-] Ping  • [white]d[-] Delete  • [white]p[-] Pin/Unpin  • [white]/[-] Search  • [white]q[-] Quit"}
+{"args":[],"fn":"GetAvailableSSHKeys","ok":["~/.ssh/id_ed25519","~/.ssh/id_rsa","~/.ssh/example-prod","~/.ssh/example-staging.pem"]}
+{"args":[],"fn":"GetAvailableKnownHostsFiles","ok":["~/.ssh/known_hosts","~/.ssh/known_hosts.old"]}
+{"args":["Port"],"fn":"GetSSHFieldDefault","ok":"22"}
+{"args":["User"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ConnectTimeout"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["ConnectionAttempts"],"fn":"GetSSHFieldDefault","ok":"1"}
+{"args":["IPQoS"],"fn":"GetSSHFieldDefault","ok":"af21 cs1"}
+{"args":["StrictHostKeyChecking"],"fn":"GetSSHFieldDefault","ok":"ask"}
+{"args":["FingerprintHash"],"fn":"GetSSHFieldDefault","ok":"SHA256"}
+{"args":["IdentityAgent"],"fn":"GetSSHFieldDefault","ok":"SSH_AUTH_SOCK"}
+{"args":["NonExistent"],"fn":"GetSSHFieldDefault","ok":""}
+{"args":["Port","2222"],"fn":"GetSSHFieldDefaultWithFallback","ok":"22"}
+{"args":["UnknownField","custom"],"fn":"GetSSHFieldDefaultWithFallback","ok":"custom"}
+{"args":["Alias"],"fn":"GetFieldPlaceholder","ok":"required"}
+{"args":["Host"],"fn":"GetFieldPlaceholder","ok":"required"}
+{"args":["Port"],"fn":"GetFieldPlaceholder","ok":"default: 22"}
+{"args":["User"],"fn":"GetFieldPlaceholder","ok":"default: current username"}
+{"args":["ConnectTimeout"],"fn":"GetFieldPlaceholder","ok":"seconds (default: none)"}
+{"args":["ServerAliveInterval"],"fn":"GetFieldPlaceholder","ok":"seconds (default: 0)"}
+{"args":["Keys"],"fn":"GetFieldPlaceholder","ok":"e.g., ~/.ssh/id_rsa, ~/.ssh/id_ed25519"}
+{"args":["Tags"],"fn":"GetFieldPlaceholder","ok":"comma-separated tags"}
+{"args":["ProxyJump"],"fn":"GetFieldPlaceholder","ok":"e.g., bastion.example.com"}
+{"args":["LocalForward"],"fn":"GetFieldPlaceholder","ok":"e.g., 8080:localhost:80, 3000:localhost:3000"}
+{"args":["BindAddress"],"fn":"GetFieldPlaceholder","ok":"IP, hostname, * (all), or localhost"}
+{"args":["Ciphers"],"fn":"GetFieldPlaceholder","ok":"algorithms (+/-/^ prefix supported)"}
+{"args":["Unknown"],"fn":"GetFieldPlaceholder","ok":""}
+{"args":["Debugging"],"fn":"GetFieldsByCategory","ok":["LogLevel"]}
+{"args":["Cryptography"],"fn":"GetFieldsByCategory","ok":["KexAlgorithms"]}
+{"args":["UnknownCategory"],"fn":"GetFieldsByCategory","ok":[]}

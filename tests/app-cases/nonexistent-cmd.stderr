@@ -1,0 +1,2 @@
+Error: unknown command "nonexistent-cmd" for "sshhelm"
+Run 'sshhelm --help' for usage.

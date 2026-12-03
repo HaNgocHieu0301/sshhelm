@@ -1,0 +1,10 @@
+sshhelm: browse, edit and connect to the hosts in ~/.ssh/config
+
+Usage:
+  sshhelm [flags]
+
+Flags:
+  -h, --help      print this help
+  -v, --version   print the version
+
+Press ? inside the app for every key.

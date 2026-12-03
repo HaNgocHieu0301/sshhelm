@@ -1,0 +1,45 @@
+[package]
+name = "sshhelm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+description = "Keyboard-driven terminal UI to browse, edit and connect to the hosts in your ~/.ssh/config"
+license = "Apache-2.0"
+authors = ["Ha Ngoc Hieu"]
+repository = "https://github.com/HaNgocHieu0301/sshhelm"
+documentation = "https://github.com/HaNgocHieu0301/sshhelm/blob/main/docs/USAGE.md"
+readme = "README.md"
+keywords = ["ssh", "tui", "ssh-config", "terminal", "cli"]
+categories = ["command-line-utilities"]
+include = ["src/**/*", "Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[[bin]]
+name = "sshhelm"
+path = "src/main.rs"
+
+[dependencies]
+arboard = "3"
+chrono = { version = "0.4", features = ["serde"] }
+clap = "4"
+crossterm = "0.28"
+glob = "0.3"
+libc = "0.2"
+ratatui = "0.29"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ssh-key = { version = "0.6.7", default-features = false, features = ["std", "ed25519", "encryption", "getrandom"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+unicode-width = "0.2"
+
+[dev-dependencies]
+trycmd = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[lints.rust]
+unused_lifetimes = "warn"
+trivial_numeric_casts = "warn"

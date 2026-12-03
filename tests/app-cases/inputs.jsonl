@@ -1,0 +1,5 @@
+{"name": "help-flag", "args": ["--help"], "env": {"HOME": "/tmp/sshhelm_app_case"}}
+{"name": "h-flag", "args": ["-h"], "env": {"HOME": "/tmp/sshhelm_app_case"}}
+{"name": "unknown-flag", "args": ["--unknown-flag"], "env": {"HOME": "/tmp/sshhelm_app_case"}}
+{"name": "nonexistent-cmd", "args": ["nonexistent-cmd"], "env": {"HOME": "/tmp/sshhelm_app_case"}}
+{"name": "no-tty", "args": [], "env": {"HOME": "/tmp/sshhelm_app_case"}}
