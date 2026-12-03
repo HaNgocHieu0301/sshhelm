@@ -6,7 +6,6 @@ use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::Read;
 use std::path::Path;
-use std::process::Command;
 
 fn ssh_field_defaults() -> HashMap<&'static str, &'static str> {
     HashMap::from([
@@ -275,7 +274,7 @@ pub fn get_network_interfaces() -> Result<Vec<String>, String> {
 
     #[cfg(target_os = "macos")]
     {
-        if let Ok(output) = Command::new("ifconfig").arg("-lu").output()
+        if let Ok(output) = std::process::Command::new("ifconfig").arg("-lu").output()
             && output.status.success()
         {
             let stdout = String::from_utf8_lossy(&output.stdout);
