@@ -20,10 +20,7 @@ const LABEL_W: usize = 10;
 
 pub fn render(f: &mut Frame, area: Rect, app: &AppState) {
     let block = |title: String| {
-        theme::pane_block(
-            Span::styled(format!(" {title} "), theme::title()),
-            false,
-        )
+        theme::pane_block(Span::styled(format!(" {title} "), theme::title()), false)
     };
 
     if let Some(s) = app.selected_server() {

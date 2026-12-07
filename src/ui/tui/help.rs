@@ -58,7 +58,10 @@ pub const SECTIONS: &[(&str, &[(&str, &str)])] = &[
             ("s", "ssh-add (asks the passphrase in the terminal)"),
             ("/", "filter by name"),
             ("↑ ↓  j k", "move"),
-            ("Esc  Tab  1", "back to servers (Esc clears the filter first)"),
+            (
+                "Esc  Tab  1",
+                "back to servers (Esc clears the filter first)",
+            ),
             ("●  ◌", "loaded in agent · used by no host"),
             ("⚠", "weak: RSA < 2048, DSA, ECDSA < 256"),
             ("no .pub", "type and fingerprint need the .pub"),

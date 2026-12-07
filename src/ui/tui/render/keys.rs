@@ -74,7 +74,10 @@ fn row_line(keys: &KeysState, k: &KeyRow, selected: bool, name_w: usize) -> Line
         Style::default()
     };
     let marker = if selected {
-        Span::styled("▶ ", Style::default().fg(ACCENT).add_modifier(Modifier::BOLD))
+        Span::styled(
+            "▶ ",
+            Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
+        )
     } else {
         Span::raw("  ")
     };

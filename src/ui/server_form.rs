@@ -179,7 +179,11 @@ impl KeyGen {
         self.error = None;
     }
 
-    fn handle_overwrite_confirm(&mut self, key: KeyEvent, home: Option<&std::path::Path>) -> KeyGenAction {
+    fn handle_overwrite_confirm(
+        &mut self,
+        key: KeyEvent,
+        home: Option<&std::path::Path>,
+    ) -> KeyGenAction {
         match key.code {
             KeyCode::Char('y') | KeyCode::Char('Y') => self.submit(true, home),
             KeyCode::Char('n') | KeyCode::Char('N') | KeyCode::Esc => {

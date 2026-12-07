@@ -123,7 +123,10 @@ fn edit_tags(f: &mut Frame, area: Rect, server: &Server, input: &str) {
             Style::default().fg(DIM),
         ),
     ];
-    let block = theme::modal_block(title(format!("Tags · {}", server.alias), Style::default()), ACCENT);
+    let block = theme::modal_block(
+        title(format!("Tags · {}", server.alias), Style::default()),
+        ACCENT,
+    );
     let hints = popup::hints(&[("⏎", "save"), ("Ctrl+U", "clear"), ("Esc", "cancel")]);
     show(f, area, 56, block, body, hints, Alignment::Left);
 }
@@ -183,7 +186,10 @@ fn port_forward(f: &mut Frame, area: Rect, pf: &PortForwardForm) {
         Err(e) => Line::styled(e, Style::default().fg(WARN)),
     });
     let block = theme::modal_block(
-        title(format!("Port forward · {}", pf.server.alias), Style::default()),
+        title(
+            format!("Port forward · {}", pf.server.alias),
+            Style::default(),
+        ),
         ACCENT,
     );
     let hints = popup::hints(&[

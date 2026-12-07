@@ -34,13 +34,17 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState) {
         Span::raw("  "),
     ]);
     if keys.is_some() {
-        left.spans.push(Span::styled("1 Hosts", theme::tab_inactive()));
+        left.spans
+            .push(Span::styled("1 Hosts", theme::tab_inactive()));
         left.spans.push(Span::raw("  "));
-        left.spans.push(Span::styled("[2] Keys", theme::tab_active()));
+        left.spans
+            .push(Span::styled("[2] Keys", theme::tab_active()));
     } else {
-        left.spans.push(Span::styled("[1] Hosts", theme::tab_active()));
+        left.spans
+            .push(Span::styled("[1] Hosts", theme::tab_active()));
         left.spans.push(Span::raw("  "));
-        left.spans.push(Span::styled("2 Keys", theme::tab_inactive()));
+        left.spans
+            .push(Span::styled("2 Keys", theme::tab_inactive()));
     }
 
     let right = if let Some(k) = keys.filter(|k| k.filtering || !k.filter.is_empty()) {
@@ -61,7 +65,10 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState) {
         };
         Line::from(Span::styled(format!("~/.ssh · {count} "), dim))
     } else {
-        Line::from(Span::styled(format!("{} · {hosts} ", config_label(app)), dim))
+        Line::from(Span::styled(
+            format!("{} · {hosts} ", config_label(app)),
+            dim,
+        ))
     };
 
     let right_w = (right.width() as u16).min(area.width / 2);

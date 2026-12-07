@@ -85,7 +85,12 @@ pub fn hints(app: &AppState) -> Vec<(&'static str, &'static str)> {
     if !app.search_query.is_empty() {
         out.push(("Esc", "clear search"));
     }
-    out.extend([("/", "search"), (":", "commands"), ("?", "help"), ("q", "quit")]);
+    out.extend([
+        ("/", "search"),
+        (":", "commands"),
+        ("?", "help"),
+        ("q", "quit"),
+    ]);
     out
 }
 

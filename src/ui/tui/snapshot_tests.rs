@@ -517,7 +517,10 @@ fn read_only_host_from_include() {
     let by_file = frame(&mut app);
     assert!(by_file.contains("Servers · by file"), "{by_file}");
     assert!(by_file.contains("▾ ~/.ssh/config (3)"), "{by_file}");
-    assert!(by_file.contains("▾ ~/.orbstack/ssh/config [RO]"), "{by_file}");
+    assert!(
+        by_file.contains("▾ ~/.orbstack/ssh/config [RO]"),
+        "{by_file}"
+    );
     assert!(!by_file.contains("~/.ssh/config [RO]"), "{by_file}");
     assert_eq!(app.selected_server().unwrap().alias, "dev-box");
     input::handle_key(&mut app, ch('v'));

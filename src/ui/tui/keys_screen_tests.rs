@@ -348,13 +348,19 @@ fn tab_and_number_keys_switch_between_hosts_and_keys() {
     input::handle_key(&mut app, key(KeyCode::Tab));
     assert!(matches!(app.mode, ScreenMode::Keys(_)));
     let text = screen(&mut app);
-    assert!(text.contains("1 Hosts") && text.contains("[2] Keys"), "{text}");
+    assert!(
+        text.contains("1 Hosts") && text.contains("[2] Keys"),
+        "{text}"
+    );
 
     // `1` closes Keys back to Main.
     input::handle_key(&mut app, ch('1'));
     assert!(matches!(app.mode, ScreenMode::Main));
     let text = screen(&mut app);
-    assert!(text.contains("[1] Hosts") && text.contains("2 Keys"), "{text}");
+    assert!(
+        text.contains("[1] Hosts") && text.contains("2 Keys"),
+        "{text}"
+    );
 
     // `2` opens Keys, and while filtering `1` types into the filter instead of switching tabs.
     input::handle_key(&mut app, ch('2'));
