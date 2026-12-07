@@ -28,7 +28,7 @@ ratatui = "0.29"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
-ssh-key = { version = "0.6.7", default-features = false, features = ["std", "ed25519", "encryption", "getrandom"] }
+ssh-key = { version = "0.6.7", default-features = false, features = ["std", "ed25519", "rsa", "p256", "encryption", "getrandom"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
 unicode-width = "0.2"
@@ -39,6 +39,12 @@ trycmd = "1"
 [profile.release]
 lto = true
 codegen-units = 1
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 3
+
+[profile.dev.package.rsa]
+opt-level = 3
 
 [lints.rust]
 unused_lifetimes = "warn"

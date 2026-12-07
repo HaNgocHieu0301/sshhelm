@@ -119,19 +119,59 @@ pub fn pub_path_for(private: &Path) -> PathBuf {
     PathBuf::from(format!("{}.pub", private.display()))
 }
 
-/// Creates an ed25519 key pair in process, in the OpenSSH format `ssh-keygen` writes.
+/// Supported SSH key algorithms for in-process key generation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum KeyType {
+    #[default]
+    Ed25519,
+    Rsa4096,
+    EcdsaP256,
+}
+
+impl KeyType {
+    pub const ALL: [KeyType; 3] = [KeyType::Ed25519, KeyType::Rsa4096, KeyType::EcdsaP256];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            KeyType::Ed25519 => "ed25519",
+            KeyType::Rsa4096 => "rsa 4096",
+            KeyType::EcdsaP256 => "ecdsa p256",
+        }
+    }
+
+    pub fn suffix(self) -> &'static str {
+        match self {
+            KeyType::Ed25519 => "ed25519",
+            KeyType::Rsa4096 => "rsa",
+            KeyType::EcdsaP256 => "ecdsa",
+        }
+    }
+
+    pub fn next(self) -> Self {
+        let idx = Self::ALL.iter().position(|&t| t == self).unwrap_or(0);
+        Self::ALL[(idx + 1) % Self::ALL.len()]
+    }
+
+    pub fn prev(self) -> Self {
+        let idx = Self::ALL.iter().position(|&t| t == self).unwrap_or(0);
+        Self::ALL[(idx + Self::ALL.len() - 1) % Self::ALL.len()]
+    }
+}
+
+/// Creates a key pair of `key_type` in process, in the OpenSSH format `ssh-keygen` writes.
 /// An empty `passphrase` leaves the private key unencrypted. The passphrase and the
 /// private key never leave this process and are never logged or returned.
 /// Refuses to touch existing files unless `overwrite`, which must be true only after
 /// the user confirmed with `y`; existing files are then unlinked, never read.
-pub fn generate_ed25519_key(
+pub fn generate_key(
     path: &Path,
+    key_type: KeyType,
     comment: &str,
     passphrase: &str,
     overwrite: bool,
 ) -> Result<(), String> {
     use ssh_key::rand_core::OsRng;
-    use ssh_key::{Algorithm, LineEnding, PrivateKey};
+    use ssh_key::{Algorithm, EcdsaCurve, LineEnding, PrivateKey};
 
     let pub_path = pub_path_for(path);
     if path.exists() || pub_path.exists() {
@@ -149,9 +189,26 @@ pub fn generate_ed25519_key(
         && !parent.as_os_str().is_empty()
         && !parent.is_dir()
     {
-        return Err(format!("{} does not exist", parent.display()));
+        if parent.file_name() == Some(std::ffi::OsStr::new(".ssh"))
+            && parent.parent().is_some_and(Path::is_dir)
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            std::fs::DirBuilder::new()
+                .mode(0o700)
+                .create(parent)
+                .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
+        } else {
+            return Err(format!("{} does not exist", parent.display()));
+        }
     }
-    let mut key = PrivateKey::random(&mut OsRng, Algorithm::Ed25519)
+    let algorithm = match key_type {
+        KeyType::Ed25519 => Algorithm::Ed25519,
+        KeyType::Rsa4096 => Algorithm::Rsa { hash: None },
+        KeyType::EcdsaP256 => Algorithm::Ecdsa {
+            curve: EcdsaCurve::NistP256,
+        },
+    };
+    let mut key = PrivateKey::random(&mut OsRng, algorithm)
         .map_err(|e| format!("cannot generate key: {e}"))?;
     key.set_comment(comment);
     let public = key
@@ -172,6 +229,15 @@ pub fn generate_ed25519_key(
         return Err(e);
     }
     Ok(())
+}
+
+pub fn generate_ed25519_key(
+    path: &Path,
+    comment: &str,
+    passphrase: &str,
+    overwrite: bool,
+) -> Result<(), String> {
+    generate_key(path, KeyType::Ed25519, comment, passphrase, overwrite)
 }
 
 /// Creates `path` (failing if it exists) with `mode` set at creation, then writes `bytes`.
@@ -434,6 +500,38 @@ mod tests {
         // No `.pub`: nothing is run, the private key is left alone.
         std::fs::remove_file(ssh.join("fp_ed25519.pub")).unwrap();
         assert!(public_key_fingerprint("~/.ssh/fp_ed25519", Some(&conf_home)).is_none());
+        let _ = std::fs::remove_dir_all(&conf_home);
+    }
+
+    #[test]
+    fn generate_ed25519_creates_missing_ssh_dir_with_0700() {
+        let conf_home = crate::test_support::unique_temp_dir("generate_creates_ssh_dir");
+        std::fs::create_dir_all(&conf_home).unwrap();
+        let ssh = conf_home.join(".ssh");
+        assert!(!ssh.exists());
+        let path = ssh.join("auto_ed25519");
+        generate_ed25519_key(&path, "auto@sshhelm", "", false).unwrap();
+        assert!(path.is_file());
+        use std::os::unix::fs::PermissionsExt;
+        let dir_mode = std::fs::metadata(&ssh).unwrap().permissions().mode() & 0o777;
+        assert_eq!(dir_mode, 0o700);
+        let _ = std::fs::remove_dir_all(&conf_home);
+    }
+
+    #[test]
+    fn generate_ecdsa_p256_and_rsa_4096_write_openssh_pairs() {
+        let (conf_home, ssh) = setup("generate_ecdsa_and_rsa");
+        let ecdsa_path = ssh.join("id_ecdsa");
+        generate_key(&ecdsa_path, KeyType::EcdsaP256, "ec@sshhelm", "", false).unwrap();
+        let ecdsa_pub = std::fs::read_to_string(ssh.join("id_ecdsa.pub")).unwrap();
+        assert!(ecdsa_pub.starts_with("ecdsa-sha2-nistp256 "), "{ecdsa_pub}");
+
+        let rsa_path = ssh.join("id_rsa");
+        generate_key(&rsa_path, KeyType::Rsa4096, "rsa@sshhelm", "", false).unwrap();
+        let rsa_pub = std::fs::read_to_string(ssh.join("id_rsa.pub")).unwrap();
+        assert!(rsa_pub.starts_with("ssh-rsa "), "{rsa_pub}");
+        let fp = public_key_fingerprint("~/.ssh/id_rsa", Some(&conf_home)).unwrap();
+        assert_eq!((fp.kind.as_str(), fp.bits), ("RSA", 4096));
         let _ = std::fs::remove_dir_all(&conf_home);
     }
 }

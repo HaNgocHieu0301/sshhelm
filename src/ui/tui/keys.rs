@@ -63,6 +63,8 @@ pub struct KeysState {
     pub agent: Option<Vec<String>>,
     /// `ssh-add -l` has answered (until then the agent column shows `…`).
     pub agent_checked: bool,
+    /// Standalone generate-key modal opened from `g` on the Keys screen.
+    pub key_gen: Option<crate::ui::server_form::KeyGen>,
 }
 
 /// How long opening Keys waits for fingerprints before drawing without them.

@@ -2,7 +2,7 @@ use std::path::Path;
 use std::time::Duration;
 
 use crate::domain::{ConfigFileInfo, Server};
-use crate::key_files::{KeyCandidate, KeyFingerprint};
+use crate::key_files::{KeyCandidate, KeyFingerprint, KeyType};
 
 pub type AppResult<T> = Result<T, String>;
 
@@ -90,11 +90,12 @@ pub trait ServerService: Send + Sync {
         Err("ssh-add is not available".into())
     }
 
-    /// New ed25519 key pair at `path`. `overwrite` only after the user confirmed with `y`.
+    /// New key pair at `path`. `overwrite` only after the user confirmed with `y`.
     /// Never logs or returns the passphrase or private-key bytes.
-    fn generate_ed25519_key(
+    fn generate_key(
         &self,
         _path: &Path,
+        _key_type: KeyType,
         _comment: &str,
         _passphrase: &str,
         _overwrite: bool,

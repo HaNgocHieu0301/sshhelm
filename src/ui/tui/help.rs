@@ -53,7 +53,7 @@ pub const SECTIONS: &[(&str, &[(&str, &str)])] = &[
         "Keys  K",
         &[
             ("⏎  a", "new host with this key"),
-            ("g", "generate ed25519 key"),
+            ("g", "generate SSH key"),
             ("y", "copy public key"),
             ("s", "ssh-add (asks the passphrase in the terminal)"),
             ("/", "filter by name"),
@@ -72,7 +72,7 @@ pub const SECTIONS: &[(&str, &[(&str, &str)])] = &[
             ("Ctrl+A", "show / hide advanced"),
             ("Esc", "cancel"),
             ("Key: → ⏎", "open key list · type to filter"),
-            ("Key: g", "generate ed25519 key (when not filtering)"),
+            ("Key: g", "generate SSH key (when not filtering)"),
             ("Key: Ctrl+U", "clear"),
         ],
     ),

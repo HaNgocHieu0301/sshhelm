@@ -27,6 +27,27 @@ pub fn hints(app: &AppState) -> Vec<(&'static str, &'static str)> {
         return vec![("Esc", "close")];
     }
     if let ScreenMode::Keys(k) = &app.mode {
+        if let Some(g) = &k.key_gen {
+            if g.confirm_overwrite {
+                return vec![("y", "overwrite"), ("Esc/n", "cancel")];
+            }
+            if g.focus == 1 {
+                return vec![
+                    ("←→", "type"),
+                    ("⏎", "next"),
+                    ("Tab", "field"),
+                    ("Ctrl+S", "generate"),
+                    ("Esc", "cancel"),
+                ];
+            }
+            let enter = if g.focus < 3 { "next" } else { "generate" };
+            return vec![
+                ("⏎", enter),
+                ("Tab", "field"),
+                ("Ctrl+S", "generate"),
+                ("Esc", "cancel"),
+            ];
+        }
         if k.filtering {
             return vec![("type", "key name"), ("⏎", "keep filter"), ("Esc", "clear")];
         }

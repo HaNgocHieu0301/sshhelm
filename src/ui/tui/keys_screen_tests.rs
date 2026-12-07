@@ -210,14 +210,16 @@ fn cancel_returns_to_the_same_key_and_g_opens_key_generation() {
 
     input::handle_key(&mut app, ch('g'));
     match &app.mode {
-        ScreenMode::ServerForm(form) => {
-            assert!(form.key_gen().is_some());
-            assert_eq!(form.focused_field(), "Keys");
+        ScreenMode::Keys(k) => {
+            assert!(k.key_gen.is_some());
         }
-        _ => panic!("expected the add form with the generate box"),
+        _ => panic!("expected the Keys screen with the generate modal"),
     }
-    close_form(&mut app);
-    assert!(matches!(app.mode, ScreenMode::Keys(_)));
+    input::handle_key(&mut app, key(KeyCode::Esc));
+    match &app.mode {
+        ScreenMode::Keys(k) => assert!(k.key_gen.is_none()),
+        _ => panic!("expected Keys screen after cancelling modal"),
+    }
 }
 
 #[test]
@@ -304,7 +306,37 @@ fn empty_ssh_dir_says_how_to_create_a_key() {
     input::handle_key(&mut app, key(KeyCode::Enter));
     assert!(matches!(app.mode, ScreenMode::Keys(_)));
     input::handle_key(&mut app, ch('g'));
-    assert!(matches!(app.mode, ScreenMode::ServerForm(_)));
+    match &app.mode {
+        ScreenMode::Keys(k) => assert!(k.key_gen.is_some()),
+        _ => panic!("expected generate modal on Keys screen"),
+    }
+}
+
+#[test]
+fn generate_key_from_keys_stays_on_keys_and_selects_new_key() {
+    let (mut app, _svc) = app();
+    let home = crate::test_support::unique_temp_dir("keys_gen_standalone");
+    std::fs::create_dir_all(home.join(".ssh")).unwrap();
+    app.home = Some(home.clone());
+
+    input::handle_key(&mut app, ch('K'));
+    input::handle_key(&mut app, ch('g'));
+    input::handle_key(&mut app, ctrl('u'));
+    type_str(&mut app, "~/.ssh/deploy_ed25519");
+    input::handle_key(&mut app, ctrl('s'));
+
+    match &app.mode {
+        ScreenMode::Keys(k) => assert!(k.key_gen.is_none(), "modal closed after generate"),
+        _ => panic!("expected to remain on Keys screen"),
+    }
+    assert!(home.join(".ssh/deploy_ed25519").is_file());
+    assert!(home.join(".ssh/deploy_ed25519.pub").is_file());
+    assert!(
+        app.status_override
+            .as_ref()
+            .is_some_and(|(m, _, _)| m == "key created · y copy pubkey")
+    );
+    let _ = std::fs::remove_dir_all(home);
 }
 
 #[test]

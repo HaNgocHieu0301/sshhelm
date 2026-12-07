@@ -17,7 +17,7 @@ use ratatui::widgets::{Block, Borders, Paragraph};
 
 use crate::domain::Server;
 use crate::key_files::{
-    KeyCandidate, expand_key_path, home_dir, pub_path_for, resolve_identity_token,
+    KeyCandidate, KeyType, expand_key_path, home_dir, pub_path_for, resolve_identity_token,
 };
 use crate::ssh_config_file::crud::{DEFAULT_INDENT, create_host_from_server_indented};
 use crate::ui::field_help::get_field_help;
@@ -37,6 +37,7 @@ pub enum FormAction {
     /// Generate the key of the generate-key mini form. The passphrase is not shown.
     Generate {
         path: String,
+        key_type: KeyType,
         comment: String,
         passphrase: String,
         overwrite: bool,
@@ -45,12 +46,27 @@ pub enum FormAction {
     CopyPubkey(String),
 }
 
-/// Mini form opened from `+ Generate new key` at the end of the Key list.
+/// Action returned by [`KeyGen::handle_key`].
+pub enum KeyGenAction {
+    None,
+    Cancel,
+    Generate {
+        path: String,
+        key_type: KeyType,
+        comment: String,
+        passphrase: String,
+        overwrite: bool,
+    },
+}
+
+/// Mini form opened from `+ Generate new key` or `g` on the Keys screen.
+#[derive(Debug, Clone)]
 pub struct KeyGen {
     pub file: String,
+    pub key_type: KeyType,
     pub comment: String,
     pub passphrase: String,
-    /// 0 = File, 1 = Comment, 2 = Passphrase.
+    /// 0 = File, 1 = Type, 2 = Comment, 3 = Passphrase.
     pub focus: usize,
     pub error: Option<String>,
     /// Waiting for `y` before replacing an existing file.
@@ -79,6 +95,7 @@ impl KeyGen {
         let cursor = file.chars().count();
         Self {
             file,
+            key_type: KeyType::default(),
             comment: String::new(),
             passphrase: String::new(),
             focus: 0,
@@ -88,24 +105,186 @@ impl KeyGen {
         }
     }
 
+    /// Suggests the first unused `~/.ssh/new_ed25519[_N]` path.
+    pub fn suggest_free(home: Option<&std::path::Path>) -> Self {
+        let taken = |f: &str| {
+            let p = expand_key_path(f, home);
+            p.exists() || pub_path_for(&p).exists()
+        };
+        let mut file = "~/.ssh/new_ed25519".to_string();
+        let mut n = 2;
+        while taken(&file) {
+            file = format!("~/.ssh/new_ed25519_{n}");
+            n += 1;
+        }
+        let cursor = file.chars().count();
+        Self {
+            file,
+            key_type: KeyType::default(),
+            comment: String::new(),
+            passphrase: String::new(),
+            focus: 0,
+            error: None,
+            confirm_overwrite: false,
+            cursor,
+        }
+    }
+
+    pub fn cursor(&self) -> usize {
+        self.cursor
+    }
+
     fn field_value(&self) -> &str {
         match self.focus {
             0 => &self.file,
-            1 => &self.comment,
-            _ => &self.passphrase,
+            2 => &self.comment,
+            3 => &self.passphrase,
+            _ => "",
         }
     }
 
     fn field_value_mut(&mut self) -> &mut String {
         match self.focus {
             0 => &mut self.file,
-            1 => &mut self.comment,
+            2 => &mut self.comment,
             _ => &mut self.passphrase,
         }
     }
 
     fn field_len(&self) -> usize {
         self.field_value().chars().count()
+    }
+
+    fn shift_focus(&mut self, delta: usize) {
+        self.focus = (self.focus + delta) % 4;
+        self.cursor = self.field_len();
+        self.error = None;
+    }
+
+    fn set_key_type(&mut self, next: KeyType) {
+        let old_suffix = self.key_type.suffix();
+        let new_suffix = next.suffix();
+        if old_suffix != new_suffix {
+            if let Some(stem) = self.file.strip_suffix(&format!("_{old_suffix}")) {
+                self.file = format!("{stem}_{new_suffix}");
+            } else if let Some(pos) = self.file.rfind(&format!("_{old_suffix}_")) {
+                let tail = &self.file[pos + 1 + old_suffix.len() + 1..];
+                if !tail.is_empty() && tail.chars().all(|c| c.is_ascii_digit()) {
+                    let prefix = &self.file[..pos];
+                    self.file = format!("{prefix}_{new_suffix}_{tail}");
+                }
+            }
+        }
+        self.key_type = next;
+        self.error = None;
+    }
+
+    fn handle_overwrite_confirm(&mut self, key: KeyEvent, home: Option<&std::path::Path>) -> KeyGenAction {
+        match key.code {
+            KeyCode::Char('y') | KeyCode::Char('Y') => self.submit(true, home),
+            KeyCode::Char('n') | KeyCode::Char('N') | KeyCode::Esc => {
+                self.confirm_overwrite = false;
+                self.error = None;
+                KeyGenAction::None
+            }
+            _ => KeyGenAction::None,
+        }
+    }
+
+    fn submit(&mut self, overwrite: bool, home: Option<&std::path::Path>) -> KeyGenAction {
+        let file = self.file.trim().to_string();
+        if file.is_empty() {
+            self.error = Some("file name is required".to_string());
+            self.focus = 0;
+            self.confirm_overwrite = false;
+            self.cursor = 0;
+            return KeyGenAction::None;
+        }
+        let path = expand_key_path(&file, home);
+        if !overwrite && (path.exists() || pub_path_for(&path).exists()) {
+            self.confirm_overwrite = true;
+            self.error = Some(format!("{file} exists · overwrite?"));
+            return KeyGenAction::None;
+        }
+        KeyGenAction::Generate {
+            path: file,
+            key_type: self.key_type,
+            comment: self.comment.clone(),
+            passphrase: self.passphrase.clone(),
+            overwrite,
+        }
+    }
+
+    pub fn handle_key(&mut self, key: KeyEvent, home: Option<&std::path::Path>) -> KeyGenAction {
+        if self.confirm_overwrite {
+            return self.handle_overwrite_confirm(key, home);
+        }
+        if key.modifiers.contains(KeyModifiers::CONTROL) {
+            if key.code == KeyCode::Char('s') {
+                return self.submit(false, home);
+            }
+            if key.code == KeyCode::Char('u') {
+                if self.focus == 1 {
+                    self.set_key_type(KeyType::default());
+                } else {
+                    self.field_value_mut().clear();
+                    self.cursor = 0;
+                    self.error = None;
+                }
+            }
+            return KeyGenAction::None;
+        }
+        match key.code {
+            KeyCode::Esc => return KeyGenAction::Cancel,
+            // Enter walks File → Type → Comment → Pass; only the last field generates.
+            KeyCode::Enter => {
+                if self.focus < 3 {
+                    self.shift_focus(1);
+                } else {
+                    return self.submit(false, home);
+                }
+            }
+            KeyCode::Tab | KeyCode::Down => self.shift_focus(1),
+            KeyCode::BackTab | KeyCode::Up => self.shift_focus(3),
+            KeyCode::Left if self.focus == 1 => self.set_key_type(self.key_type.prev()),
+            KeyCode::Right | KeyCode::Char(' ') if self.focus == 1 => {
+                self.set_key_type(self.key_type.next())
+            }
+            _ if self.focus == 1 => {}
+            KeyCode::Left => self.cursor = self.cursor.saturating_sub(1),
+            KeyCode::Right => self.cursor = (self.cursor + 1).min(self.field_len()),
+            KeyCode::Home => self.cursor = 0,
+            KeyCode::End => self.cursor = self.field_len(),
+            KeyCode::Backspace => {
+                let at = self.cursor;
+                let v = self.field_value_mut();
+                if at > 0 {
+                    let b = ServerForm::byte_at(v, at - 1);
+                    v.remove(b);
+                    self.cursor = at - 1;
+                }
+                self.error = None;
+            }
+            KeyCode::Delete => {
+                let at = self.cursor;
+                let v = self.field_value_mut();
+                if at < v.chars().count() {
+                    let b = ServerForm::byte_at(v, at);
+                    v.remove(b);
+                }
+                self.error = None;
+            }
+            KeyCode::Char(c) if !key.modifiers.contains(KeyModifiers::ALT) => {
+                let at = self.cursor;
+                let v = self.field_value_mut();
+                let b = ServerForm::byte_at(v, at);
+                v.insert(b, c);
+                self.cursor = at + 1;
+                self.error = None;
+            }
+            _ => {}
+        }
+        KeyGenAction::None
     }
 }
 
@@ -428,7 +607,9 @@ impl ServerForm {
     /// After the key was generated: fill Key with the new path, close the mini form.
     pub fn finish_generate(&mut self, path: &str) {
         self.key_gen = None;
-        self.values.insert("Keys".into(), path.to_string());
+        let mut parts = self.earlier_key_parts();
+        parts.push(path.to_string());
+        self.values.insert("Keys".into(), parts.join(", "));
         self.touched.insert("Keys");
         self.suggest_open = false;
         self.filtering = false;
@@ -464,30 +645,6 @@ impl ServerForm {
 
     pub fn confirming_discard(&self) -> bool {
         self.confirm_discard
-    }
-
-    /// Keys screen `g`: focus Key and open the generate-key box.
-    pub fn start_key_gen(&mut self) {
-        if let Some(i) = self.visible_fields().iter().position(|f| *f == "Keys") {
-            self.focus = i;
-        }
-        self.open_key_gen();
-        // From Keys there is no alias yet: suggest `new_ed25519`, never a taken name.
-        let home = self.home();
-        let taken = |f: &str| {
-            let p = expand_key_path(f, home.as_deref());
-            p.exists() || pub_path_for(&p).exists()
-        };
-        let mut file = "~/.ssh/new_ed25519".to_string();
-        let mut n = 2;
-        while taken(&file) {
-            file = format!("~/.ssh/new_ed25519_{n}");
-            n += 1;
-        }
-        if let Some(g) = &mut self.key_gen {
-            g.cursor = file.chars().count();
-            g.file = file;
-        }
     }
 
     pub fn set_generate_error(&mut self, msg: String) {
@@ -755,7 +912,16 @@ impl ServerForm {
     fn open_key_gen(&mut self) {
         self.suggest_open = false;
         self.filtering = false;
-        let g = KeyGen::new(&self.val("Alias"));
+        let mut g = KeyGen::new(&self.val("Alias"));
+        let current = self.current_key_token();
+        if !current.is_empty() && self.resolve_token(&current).is_none() {
+            g.file = if current.contains('/') || current.starts_with('~') {
+                current
+            } else {
+                format!("~/.ssh/{current}")
+            };
+            g.cursor = g.file.chars().count();
+        }
         self.cursor = g.cursor;
         self.key_gen = Some(g);
     }
@@ -931,147 +1097,33 @@ impl ServerForm {
     }
 
     fn handle_key_gen(&mut self, key: KeyEvent) -> FormAction {
-        if self.key_gen.as_ref().is_some_and(|g| g.confirm_overwrite) {
-            return self.handle_overwrite_confirm(key);
-        }
-        if key.modifiers.contains(KeyModifiers::CONTROL) {
-            if key.code == KeyCode::Char('s') {
-                return self.submit_key_gen(false);
-            }
-            if key.code == KeyCode::Char('u')
-                && let Some(g) = &mut self.key_gen
-            {
-                g.field_value_mut().clear();
-                g.cursor = 0;
-                g.error = None;
-            }
+        let home = self.home();
+        let Some(g) = self.key_gen.as_mut() else {
             return FormAction::None;
-        }
-        match key.code {
-            KeyCode::Esc => {
+        };
+        match g.handle_key(key, home.as_deref()) {
+            KeyGenAction::None => FormAction::None,
+            KeyGenAction::Cancel => {
                 self.key_gen = None;
                 self.suggest_open = true;
                 self.filtering = false;
                 self.suggestion_idx = self.key_matches().len();
                 self.cursor = self.field_len("Keys");
-            }
-            // Enter walks File → Comment → Pass; only the last field generates.
-            KeyCode::Enter => {
-                if self.key_gen.as_ref().is_some_and(|g| g.focus < 2) {
-                    self.shift_key_gen_focus(1);
-                } else {
-                    return self.submit_key_gen(false);
-                }
-            }
-            KeyCode::Tab | KeyCode::Down => self.shift_key_gen_focus(1),
-            KeyCode::BackTab | KeyCode::Up => self.shift_key_gen_focus(2),
-            KeyCode::Left => {
-                if let Some(g) = &mut self.key_gen {
-                    g.cursor = g.cursor.saturating_sub(1);
-                }
-            }
-            KeyCode::Right => {
-                if let Some(g) = &mut self.key_gen {
-                    g.cursor = (g.cursor + 1).min(g.field_len());
-                }
-            }
-            KeyCode::Home => {
-                if let Some(g) = &mut self.key_gen {
-                    g.cursor = 0;
-                }
-            }
-            KeyCode::End => {
-                if let Some(g) = &mut self.key_gen {
-                    g.cursor = g.field_len();
-                }
-            }
-            KeyCode::Backspace => {
-                if let Some(g) = &mut self.key_gen {
-                    let at = g.cursor;
-                    let v = g.field_value_mut();
-                    if at > 0 {
-                        let b = ServerForm::byte_at(v, at - 1);
-                        v.remove(b);
-                        g.cursor = at - 1;
-                    }
-                    g.error = None;
-                }
-            }
-            KeyCode::Delete => {
-                if let Some(g) = &mut self.key_gen {
-                    let at = g.cursor;
-                    let v = g.field_value_mut();
-                    if at < v.chars().count() {
-                        let b = ServerForm::byte_at(v, at);
-                        v.remove(b);
-                    }
-                    g.error = None;
-                }
-            }
-            KeyCode::Char(c) if !key.modifiers.contains(KeyModifiers::ALT) => {
-                if let Some(g) = &mut self.key_gen {
-                    let at = g.cursor;
-                    let v = g.field_value_mut();
-                    let b = ServerForm::byte_at(v, at);
-                    v.insert(b, c);
-                    g.cursor = at + 1;
-                    g.error = None;
-                }
-            }
-            _ => {}
-        }
-        FormAction::None
-    }
-
-    fn shift_key_gen_focus(&mut self, delta: usize) {
-        if let Some(g) = &mut self.key_gen {
-            g.focus = (g.focus + delta) % 3;
-            g.cursor = g.field_len();
-            g.error = None;
-        }
-    }
-
-    fn handle_overwrite_confirm(&mut self, key: KeyEvent) -> FormAction {
-        match key.code {
-            KeyCode::Char('y') | KeyCode::Char('Y') => self.submit_key_gen(true),
-            KeyCode::Char('n') | KeyCode::Char('N') | KeyCode::Esc => {
-                if let Some(g) = &mut self.key_gen {
-                    g.confirm_overwrite = false;
-                    g.error = None;
-                }
                 FormAction::None
             }
-            _ => FormAction::None, // Enter ignored, same as the prod dialog
-        }
-    }
-
-    fn submit_key_gen(&mut self, overwrite: bool) -> FormAction {
-        let Some(g) = self.key_gen.as_ref() else {
-            return FormAction::None;
-        };
-        let file = g.file.trim().to_string();
-        if file.is_empty() {
-            if let Some(g) = &mut self.key_gen {
-                g.error = Some("file name is required".to_string());
-                g.focus = 0;
-                g.confirm_overwrite = false;
-                g.cursor = 0;
-            }
-            return FormAction::None;
-        }
-        let path = expand_key_path(&file, self.home().as_deref());
-        if !overwrite && (path.exists() || pub_path_for(&path).exists()) {
-            if let Some(g) = &mut self.key_gen {
-                g.confirm_overwrite = true;
-                g.error = Some(format!("{} exists · overwrite?", g.file.trim()));
-            }
-            return FormAction::None;
-        }
-        FormAction::Generate {
-            path: file,
-            comment: g.comment.clone(),
-            passphrase: g.passphrase.clone(),
-            overwrite,
+            KeyGenAction::Generate {
+                path,
+                key_type,
+                comment,
+                passphrase,
+                overwrite,
+            } => FormAction::Generate {
+                path,
+                key_type,
+                comment,
+                passphrase,
+                overwrite,
+            },
         }
     }
 
@@ -1253,12 +1305,8 @@ impl ServerForm {
                 focus_line = lines.len();
             }
             let mut line = self.field_line(field, field == focused, 8, 0);
-            // `›` at the end of the Key row: a list of keys opens with →.
-            if field == "Keys"
-                && self.key_gen.is_none()
-                && !self.suggestions_visible()
-                && !self.key_suggestions.is_empty()
-            {
+            // `›` at the end of the Key row: a list of keys (or `+ Generate new key`) opens with →.
+            if field == "Keys" && self.key_gen.is_none() && !self.suggestions_visible() {
                 let used = line.width();
                 let pad = inner_width.saturating_sub(used + 2).max(1);
                 line.spans.push(Span::raw(" ".repeat(pad)));
@@ -1411,11 +1459,11 @@ impl ServerForm {
     fn help_text(&self) -> String {
         let focused = self.focused_field();
         if self.key_gen.is_some() {
-            "ed25519 · empty Pass = no passphrase".to_string()
+            "←→ change type · empty Pass = no passphrase".to_string()
         } else if self.suggestions_visible() {
             "Keys in ~/.ssh (names only, private keys are not opened) · Ctrl+U clear".to_string()
         } else if focused == "Keys" {
-            "→ choose a key from ~/.ssh · type to filter · Ctrl+U clear".to_string()
+            "→ choose key · g generate new key · type to filter · Ctrl+U clear".to_string()
         } else if focused == "Tags" {
             "Comma-separated. Saved in sshhelm metadata, not in ~/.ssh/config".to_string()
         } else if focused == "Port" {
@@ -1438,15 +1486,17 @@ impl ServerForm {
     fn key_gen_lines(&self, g: &KeyGen, _inner_width: usize) -> Vec<Line<'static>> {
         let mut lines = Vec::new();
         lines.push(Line::from(Span::styled(
-            "          Generate key · ed25519",
+            "          Generate key",
             Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
         )));
+        let type_text = format!("‹ {} ›", g.key_type.label());
         let fields = [
-            (0usize, "File", g.file.as_str(), false),
-            (1, "Comment", g.comment.as_str(), false),
-            (2, "Pass", g.passphrase.as_str(), true),
+            (0usize, "File", g.file.as_str(), false, false),
+            (1, "Type", type_text.as_str(), false, true),
+            (2, "Comment", g.comment.as_str(), false, false),
+            (3, "Pass", g.passphrase.as_str(), true, false),
         ];
-        for (i, label, raw, secret) in fields {
+        for (i, label, raw, secret, is_selector) in fields {
             let focused = g.focus == i && !g.confirm_overwrite;
             let marker = if focused { "▶ " } else { "  " };
             let shown = if secret {
@@ -1462,7 +1512,16 @@ impl ServerForm {
                     Style::default()
                 },
             )];
-            if focused {
+            if is_selector {
+                spans.push(Span::styled(
+                    shown,
+                    if focused {
+                        Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)
+                    } else {
+                        Style::default()
+                    },
+                ));
+            } else if focused {
                 let at = g.cursor.min(shown.chars().count());
                 let b = ServerForm::byte_at(&shown, at);
                 let (before, rest) = shown.split_at(b);
@@ -1485,7 +1544,7 @@ impl ServerForm {
                 }
             } else if !shown.is_empty() {
                 spans.push(Span::raw(shown));
-            } else if i == 2 {
+            } else if i == 3 {
                 spans.push(Span::styled(
                     "empty = no passphrase".to_string(),
                     Style::default().fg(DIM),
@@ -1562,7 +1621,7 @@ impl ServerForm {
                 "22 (default)".to_string()
             } else if field == "Keys" {
                 if self.key_suggestions.is_empty() {
-                    "path to a private key".to_string()
+                    "no keys in ~/.ssh · g to generate".to_string()
                 } else {
                     "agent / default keys".to_string()
                 }
@@ -1655,13 +1714,22 @@ impl ServerForm {
                 spans.push(Span::styled("Esc/n", bold));
                 spans.push(Span::styled(" cancel", dim));
             } else if let Some(g) = &self.key_gen {
-                let enter = if g.focus < 2 { "next" } else { "generate" };
-                let pairs = [
-                    ("Enter", enter),
-                    ("Tab", "field"),
-                    ("Ctrl+U", "clear"),
-                    ("Esc", "back"),
-                ];
+                let enter = if g.focus < 3 { "next" } else { "generate" };
+                let pairs: Vec<(&str, &str)> = if g.focus == 1 {
+                    vec![
+                        ("←→", "type"),
+                        ("Enter", enter),
+                        ("Tab", "field"),
+                        ("Esc", "back"),
+                    ]
+                } else {
+                    vec![
+                        ("Enter", enter),
+                        ("Tab", "field"),
+                        ("Ctrl+U", "clear"),
+                        ("Esc", "back"),
+                    ]
+                };
                 for (i, (k, l)) in pairs.into_iter().enumerate() {
                     if i > 0 {
                         spans.push(Span::styled(" · ", dim));
@@ -2012,7 +2080,7 @@ mod tests {
         assert!(plain.on_generate_row());
         plain.handle_key(key(KeyCode::Enter));
         assert!(plain.key_gen().is_some());
-        assert!(draw(&plain).contains("Generate key · ed25519"));
+        assert!(draw(&plain).contains("Generate key"));
         assert!(draw(&plain).contains("Comment"));
     }
 
@@ -2116,8 +2184,23 @@ mod tests {
             "{s}"
         );
         assert!(s.lines().any(|l| l.contains("  Key") && l.contains('›')));
-        // No keys found: no marker.
-        assert!(!draw(&ServerForm::new(ServerFormMode::Add, None)).contains('›'));
+        // No keys found: `›` is still shown because `+ Generate new key` is always available.
+        assert!(draw(&ServerForm::new(ServerFormMode::Add, None)).contains('›'));
+    }
+
+    #[test]
+    fn open_key_gen_prefills_typed_unknown_key_and_finish_appends_to_existing_keys() {
+        let mut f = with_keys();
+        on_key(&mut f);
+        typed(&mut f, "~/.ssh/b_key, custom_prod");
+        f.handle_key(key(KeyCode::Down));
+        assert!(f.on_generate_row());
+        f.handle_key(key(KeyCode::Enter));
+        let g = f.key_gen().expect("key gen open");
+        assert_eq!(g.file, "~/.ssh/custom_prod");
+
+        f.finish_generate("~/.ssh/custom_prod");
+        assert_eq!(f.values["Keys"], "~/.ssh/b_key, ~/.ssh/custom_prod");
     }
 
     #[test]
@@ -2273,7 +2356,8 @@ mod tests {
         let mut f = ServerForm::new(ServerFormMode::Add, None).with_home(home.clone());
         on_key(&mut f);
         f.handle_key(key(KeyCode::Char('g')));
-        // Enter on File and Comment only moves on; Enter on Pass generates.
+        // Enter on File, Type, and Comment only moves on; Enter on Pass generates.
+        f.handle_key(key(KeyCode::Enter));
         f.handle_key(key(KeyCode::Enter));
         f.handle_key(key(KeyCode::Enter));
         assert!(!f.key_gen().unwrap().confirm_overwrite);
@@ -2306,6 +2390,7 @@ mod tests {
         on_key(&mut f);
         f.handle_key(key(KeyCode::Char('g')));
         f.handle_key(key(KeyCode::Tab));
+        f.handle_key(key(KeyCode::Tab));
         typed(&mut f, "hi@example");
         f.handle_key(key(KeyCode::Tab));
         typed(&mut f, "secret");
@@ -2319,11 +2404,13 @@ mod tests {
         match f.handle_key(key(KeyCode::Char('y'))) {
             FormAction::Generate {
                 path,
+                key_type,
                 comment,
                 passphrase,
                 overwrite,
             } => {
                 assert_eq!(path, "~/.ssh/id_ed25519");
+                assert_eq!(key_type, KeyType::Ed25519);
                 assert_eq!(comment, "hi@example");
                 assert_eq!(passphrase, "secret");
                 assert!(overwrite);
@@ -2331,5 +2418,37 @@ mod tests {
             _other => panic!("expected Generate"),
         }
         let _ = std::fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn key_type_selector_cycles_and_syncs_default_suffix() {
+        let mut f = with_keys();
+        typed(&mut f, "prod");
+        on_key(&mut f);
+        f.handle_key(key(KeyCode::Char('g')));
+        assert_eq!(f.key_gen().unwrap().file, "~/.ssh/prod_ed25519");
+        assert_eq!(f.key_gen().unwrap().key_type, KeyType::Ed25519);
+
+        // Move to Type (focus 1) and cycle right -> rsa 4096 -> ecdsa p256 -> ed25519.
+        f.handle_key(key(KeyCode::Tab));
+        assert_eq!(f.key_gen().unwrap().focus, 1);
+        f.handle_key(key(KeyCode::Right));
+        assert_eq!(f.key_gen().unwrap().key_type, KeyType::Rsa4096);
+        assert_eq!(f.key_gen().unwrap().file, "~/.ssh/prod_rsa");
+        f.handle_key(key(KeyCode::Char(' ')));
+        assert_eq!(f.key_gen().unwrap().key_type, KeyType::EcdsaP256);
+        assert_eq!(f.key_gen().unwrap().file, "~/.ssh/prod_ecdsa");
+        f.handle_key(key(KeyCode::Left));
+        assert_eq!(f.key_gen().unwrap().key_type, KeyType::Rsa4096);
+        assert_eq!(f.key_gen().unwrap().file, "~/.ssh/prod_rsa");
+
+        // Custom file name without default suffix stays untouched.
+        f.handle_key(key(KeyCode::BackTab));
+        f.handle_key(ctrl('u'));
+        typed(&mut f, "~/.ssh/my_custom_key");
+        f.handle_key(key(KeyCode::Tab));
+        f.handle_key(key(KeyCode::Right));
+        assert_eq!(f.key_gen().unwrap().key_type, KeyType::EcdsaP256);
+        assert_eq!(f.key_gen().unwrap().file, "~/.ssh/my_custom_key");
     }
 }

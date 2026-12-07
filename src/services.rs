@@ -322,14 +322,15 @@ impl ServerService for ServerServiceImpl {
         Ok(status.code().unwrap_or(-1))
     }
 
-    fn generate_ed25519_key(
+    fn generate_key(
         &self,
         path: &std::path::Path,
+        key_type: crate::key_files::KeyType,
         comment: &str,
         passphrase: &str,
         overwrite: bool,
     ) -> AppResult<()> {
-        crate::key_files::generate_ed25519_key(path, comment, passphrase, overwrite)
+        crate::key_files::generate_key(path, key_type, comment, passphrase, overwrite)
     }
 
     fn ping(&self, server: &Server, timeout: Duration) -> (bool, Duration, Option<String>) {

@@ -282,8 +282,8 @@ fn generate_key_writes_under_app_home_not_real_ssh() {
     let (s, _) = screen(&mut app);
     assert!(s.contains("Generate key"), "{s}");
     assert!(s.contains("Comment"), "{s}");
-    // File → Comment → Pass, then Enter generates.
-    for _ in 0..3 {
+    // File → Type → Comment → Pass, then Enter generates.
+    for _ in 0..4 {
         input::handle_key(&mut app, key(KeyCode::Enter));
     }
     let priv_path = home.join(".ssh/id_ed25519");

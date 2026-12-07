@@ -12,7 +12,7 @@ use super::super::state::{AppState, ScreenMode};
 use super::super::theme::{ERR, OK};
 use super::{Effect, Step};
 
-fn shown_key_path(path: &Path, home: Option<&Path>) -> String {
+pub(super) fn shown_key_path(path: &Path, home: Option<&Path>) -> String {
     if let Some(h) = home {
         if let Ok(rel) = path.strip_prefix(h.join(".ssh")) {
             return format!("~/.ssh/{}", rel.display());
@@ -42,7 +42,7 @@ pub(super) fn copy_pubkey(app: &mut AppState, keys: &str) {
     }
 }
 
-fn redact(msg: &str, secret: &str) -> String {
+pub(super) fn redact(msg: &str, secret: &str) -> String {
     if secret.is_empty() {
         msg.to_string()
     } else {
@@ -60,6 +60,7 @@ pub fn handle(app: &mut AppState, form: &mut ServerForm, key: KeyEvent) -> Step 
         }
         FormAction::Generate {
             path,
+            key_type,
             comment,
             passphrase,
             overwrite,
@@ -67,7 +68,7 @@ pub fn handle(app: &mut AppState, form: &mut ServerForm, key: KeyEvent) -> Step 
             let abs = expand_key_path(&path, app.home.as_deref());
             match app
                 .service
-                .generate_ed25519_key(&abs, &comment, &passphrase, overwrite)
+                .generate_key(&abs, key_type, &comment, &passphrase, overwrite)
             {
                 Ok(()) => {
                     form.set_key_suggestions(app.service.key_candidates());

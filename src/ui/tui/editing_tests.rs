@@ -68,8 +68,8 @@ fn generate_from_keys_suggests_a_free_new_name_and_enter_walks_fields() {
     input::handle_key(&mut app, ch('K'));
     input::handle_key(&mut app, ch('g'));
     let gen_state = |app: &AppState| match &app.mode {
-        ScreenMode::ServerForm(f) => f.key_gen().map(|g| (g.file.clone(), g.focus)),
-        _ => panic!("form"),
+        ScreenMode::Keys(k) => k.key_gen.as_ref().map(|g| (g.file.clone(), g.focus)),
+        _ => panic!("keys screen"),
     };
     assert_eq!(
         gen_state(&app),
@@ -84,17 +84,15 @@ fn generate_from_keys_suggests_a_free_new_name_and_enter_walks_fields() {
     assert_eq!(gen_state(&app), Some(("~/.ssh/newkey".to_string(), 1)));
     input::handle_key(&mut app, key(KeyCode::Enter));
     assert_eq!(gen_state(&app), Some(("~/.ssh/newkey".to_string(), 2)));
+    input::handle_key(&mut app, key(KeyCode::Enter));
+    assert_eq!(gen_state(&app), Some(("~/.ssh/newkey".to_string(), 3)));
     assert!(!home.join(".ssh/newkey").exists(), "nothing generated yet");
 
-    // One hint line, nothing cut off.
+    // Modal title and concise hints render cleanly.
     let text = screen(&mut app);
-    assert_eq!(text.matches("no passphrase").count(), 1, "{text}");
+    assert!(text.contains("Generate SSH key"), "{text}");
     assert!(
-        text.contains("ed25519 · empty Pass = no passphrase"),
-        "{text}"
-    );
-    assert!(
-        text.contains("Enter generate · Tab field · Ctrl+U clear · Esc back"),
+        text.contains("⏎ generate · Tab field · Ctrl+U clear · Esc cancel"),
         "{text}"
     );
 }

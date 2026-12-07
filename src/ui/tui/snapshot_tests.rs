@@ -156,9 +156,10 @@ impl ServerService for FakeService {
         })
     }
 
-    fn generate_ed25519_key(
+    fn generate_key(
         &self,
         path: &std::path::Path,
+        _key_type: crate::key_files::KeyType,
         comment: &str,
         _passphrase: &str,
         overwrite: bool,

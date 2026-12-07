@@ -3,15 +3,51 @@
 
 use crossterm::event::{KeyCode, KeyEvent};
 
-use crate::ui::server_form::ServerFormMode;
+use crate::key_files::expand_key_path;
+use crate::ui::server_form::{KeyGen, KeyGenAction, ServerFormMode};
 
 use super::super::help::HelpState;
 use super::super::keys::{KeysState, alias_from_key_name};
 use super::super::state::{AppState, ScreenMode};
-use super::server_form::copy_pubkey;
+use super::super::theme::OK;
+use super::server_form::{copy_pubkey, redact, shown_key_path};
 use super::{Effect, Step, SuspendTask};
 
 pub fn handle(app: &mut AppState, keys: &mut KeysState, key: KeyEvent) -> Step {
+    if let Some(g) = keys.key_gen.as_mut() {
+        match g.handle_key(key, app.home.as_deref()) {
+            KeyGenAction::None => return (None, Effect::None),
+            KeyGenAction::Cancel => {
+                keys.key_gen = None;
+                return (None, Effect::None);
+            }
+            KeyGenAction::Generate {
+                path,
+                key_type,
+                comment,
+                passphrase,
+                overwrite,
+            } => {
+                let abs = expand_key_path(&path, app.home.as_deref());
+                match app
+                    .service
+                    .generate_key(&abs, key_type, &comment, &passphrase, overwrite)
+                {
+                    Ok(()) => {
+                        let shown = shown_key_path(&abs, app.home.as_deref());
+                        app.key_cache.remove(&shown);
+                        let reloaded = KeysState::load(app, Some(&shown));
+                        app.set_status_temp("key created · y copy pubkey".to_string(), OK);
+                        return (Some(ScreenMode::Keys(reloaded)), Effect::None);
+                    }
+                    Err(e) => {
+                        g.error = Some(redact(&e, &passphrase));
+                        return (None, Effect::None);
+                    }
+                }
+            }
+        }
+    }
     if keys.filtering {
         match key.code {
             KeyCode::Esc => {
@@ -86,12 +122,8 @@ pub fn handle(app: &mut AppState, keys: &mut KeysState, key: KeyEvent) -> Step {
             mode
         }),
         KeyCode::Char('g') => {
-            let mut mode = app.server_form(ServerFormMode::Add, None);
-            if let ScreenMode::ServerForm(form) = &mut mode {
-                form.start_key_gen();
-            }
-            app.keys_return = Some(String::new());
-            Some(mode)
+            keys.key_gen = Some(KeyGen::suggest_free(app.home.as_deref()));
+            None
         }
         KeyCode::Char('y') => {
             if let Some(k) = keys.selected() {
