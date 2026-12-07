@@ -25,7 +25,7 @@ pub fn handle(app: &mut AppState, key: KeyEvent) -> Step {
         KeyCode::Char(':') => next_mode = Some(ScreenMode::Palette(Palette::default())),
         KeyCode::Char('?') => next_mode = Some(ScreenMode::Help(HelpState::default())),
         KeyCode::Char('/') => next_mode = Some(ScreenMode::Search),
-        KeyCode::Char('K') => next_mode = Some(app.open_keys()),
+        KeyCode::Char('K') | KeyCode::Tab | KeyCode::Char('2') => next_mode = Some(app.open_keys()),
         KeyCode::Char('j') | KeyCode::Down => select_next(app),
         KeyCode::Char('k') | KeyCode::Up => select_prev(app),
         KeyCode::Enter => match app.selected_row() {

@@ -3,14 +3,14 @@
 
 use ratatui::Frame;
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
+use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 
 use crate::ui::tree::Row;
 
 use super::super::state::{AppState, ScreenMode};
-use super::super::theme::DIM;
+use super::super::theme;
 
 /// Key / label pairs of the hint bar for the current context.
 pub fn hints(app: &AppState) -> Vec<(&'static str, &'static str)> {
@@ -35,6 +35,7 @@ pub fn hints(app: &AppState) -> Vec<(&'static str, &'static str)> {
             ("g", "generate"),
             ("y", "copy pubkey"),
             ("s", "ssh-add"),
+            ("/", "filter"),
             ("Esc", "back"),
         ];
     }
@@ -63,7 +64,7 @@ pub fn hints(app: &AppState) -> Vec<(&'static str, &'static str)> {
     if !app.search_query.is_empty() {
         out.push(("Esc", "clear search"));
     }
-    out.extend([(":", "commands"), ("?", "help"), ("q", "quit")]);
+    out.extend([("/", "search"), (":", "commands"), ("?", "help"), ("q", "quit")]);
     out
 }
 
@@ -81,14 +82,8 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState) {
     } else {
         let mut spans = vec![Span::raw(" ")];
         for (key, label) in hints(app) {
-            spans.push(Span::styled(
-                key,
-                Style::default().add_modifier(Modifier::BOLD),
-            ));
-            spans.push(Span::styled(
-                format!(" {label}  "),
-                Style::default().fg(DIM),
-            ));
+            spans.push(Span::styled(key, theme::key_cap()));
+            spans.push(Span::styled(format!(" {label}  "), theme::dim()));
         }
         Line::from(spans)
     };

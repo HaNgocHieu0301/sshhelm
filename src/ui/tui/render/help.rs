@@ -4,11 +4,11 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Clear, Paragraph};
+use ratatui::widgets::{Clear, Paragraph};
 
 use super::super::help::{HelpState, SECTIONS};
 use super::super::state::AppState;
-use super::super::theme::{ACCENT, WARN};
+use super::super::theme::{self, ACCENT, WARN};
 use super::popup;
 
 pub fn lines(app: &AppState) -> Vec<Line<'static>> {
@@ -55,10 +55,7 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState, h: &HelpState) {
         height,
     };
     f.render_widget(Clear, popup);
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(" Help ")
-        .border_style(Style::default().fg(ACCENT));
+    let block = theme::modal_block(" Help ", ACCENT);
     let inner = block.inner(popup);
     f.render_widget(block, popup);
     if inner.height < 2 {

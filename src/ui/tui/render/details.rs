@@ -6,7 +6,7 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Paragraph, Wrap};
+use ratatui::widgets::{Paragraph, Wrap};
 
 use crate::domain::{Server, is_prod_tag};
 use crate::ui::tree::{Group, GroupKey};
@@ -14,19 +14,16 @@ use crate::ui::utils::humanize_duration;
 
 use super::super::ping::{self, PingStatus};
 use super::super::state::AppState;
-use super::super::theme::{ACCENT, DIM, ERR, OK, PROD, WARN};
+use super::super::theme::{self, ACCENT, DIM, ERR, OK, PROD, WARN};
 
 const LABEL_W: usize = 10;
 
 pub fn render(f: &mut Frame, area: Rect, app: &AppState) {
     let block = |title: String| {
-        Block::default()
-            .borders(Borders::ALL)
-            .title(Span::styled(
-                format!(" {title} "),
-                Style::default().add_modifier(Modifier::BOLD),
-            ))
-            .border_style(Style::default().fg(DIM))
+        theme::pane_block(
+            Span::styled(format!(" {title} "), theme::title()),
+            false,
+        )
     };
 
     if let Some(s) = app.selected_server() {
@@ -76,8 +73,21 @@ fn text(s: impl Into<String>) -> Vec<Span<'static>> {
     vec![Span::raw(s.into())]
 }
 
-fn or_dash(s: &str) -> String {
-    if s.is_empty() { "-".into() } else { s.into() }
+fn format_target(s: &Server) -> String {
+    if s.host.is_empty() {
+        return "-".into();
+    }
+    let user = if s.user.is_empty() {
+        String::new()
+    } else {
+        format!("{}@", s.user)
+    };
+    let port = if s.port > 0 && s.port != 22 {
+        format!(":{}", s.port)
+    } else {
+        String::new()
+    };
+    format!("{user}{}{port}", s.host)
 }
 
 pub fn host_lines(
@@ -86,28 +96,27 @@ pub fn host_lines(
     home: Option<&Path>,
     ping: Option<&PingStatus>,
 ) -> Vec<Line<'static>> {
-    let mut lines = vec![row("Host", text(or_dash(&s.host)))];
+    let target_color = if s.is_prod() { PROD } else { ACCENT };
+    let mut lines = vec![
+        Line::from(Span::styled(
+            format!(" {}", format_target(s)),
+            Style::default()
+                .fg(target_color)
+                .add_modifier(Modifier::BOLD),
+        )),
+        row("Ping", ping_spans(s, ping)),
+    ];
 
-    lines.push(row("User", text(or_dash(&s.user))));
-    lines.push(row(
-        "Port",
-        text(if s.port == 0 {
-            "22".to_string()
-        } else {
-            s.port.to_string()
-        }),
-    ));
-
-    lines.push(row("Ping", ping_spans(s, ping)));
-    lines.push(row("Key", text(or_dash(&s.identity_files.join(", ")))));
+    if !s.identity_files.is_empty() {
+        lines.push(row("Key", text(s.identity_files.join(", "))));
+    }
     if !s.proxy_jump.is_empty() {
         lines.push(row("Jump", text(s.proxy_jump.clone())));
     }
 
-    let tags: Vec<Span> = if s.tags.is_empty() {
-        vec![Span::styled("-", dim())]
-    } else {
-        s.tags
+    if !s.tags.is_empty() {
+        let tags: Vec<Span> = s
+            .tags
             .iter()
             .flat_map(|t| {
                 let style = if is_prod_tag(t) {
@@ -117,9 +126,9 @@ pub fn host_lines(
                 };
                 [Span::styled(format!("[{t}]"), style), Span::raw(" ")]
             })
-            .collect()
-    };
-    lines.push(row("Tags", tags));
+            .collect();
+        lines.push(row("Tags", tags));
+    }
 
     let mut fwd: Vec<String> = Vec::new();
     fwd.extend(s.local_forward.iter().map(|f| format!("L {f}")));
@@ -130,39 +139,40 @@ pub fn host_lines(
         if forwarding {
             let sep = if fwd.is_empty() { "" } else { " " };
             v.push(Span::styled(
-                format!("{sep}Ⓕ active"),
-                Style::default().fg(OK),
+                format!("{sep}{} active", theme::BADGE_FWD),
+                theme::badge_fwd(),
             ));
         }
         lines.push(row("Forwards", v));
     }
 
     let source = s.source.label(home);
-    lines.push(Line::from(Span::styled(
-        format!(
-            " {:<LABEL_W$}{}",
-            "Source",
-            if source.is_empty() { "-" } else { &source }
-        ),
-        dim(),
-    )));
-
-    let last = match s.last_seen {
-        None => "never".to_string(),
-        Some(_) => {
+    let has_meta = !source.is_empty() || s.last_seen.is_some() || s.pinned_at.is_some();
+    if has_meta {
+        lines.push(Line::from(""));
+        if !source.is_empty() {
+            lines.push(Line::from(Span::styled(
+                format!(" {:<LABEL_W$}{source}", "Source"),
+                dim(),
+            )));
+        }
+        if s.last_seen.is_some() {
             let times = if s.ssh_count == 1 { "time" } else { "times" };
-            format!(
+            let last = format!(
                 "{} · {} {times}",
                 humanize_duration(s.last_seen),
                 s.ssh_count
-            )
+            );
+            lines.push(row("Last SSH", text(last)));
         }
-    };
-    lines.push(row("Last SSH", text(last)));
-    if s.pinned_at.is_some() {
-        lines.push(row("Pinned", text("★ yes")));
+        if s.pinned_at.is_some() {
+            lines.push(row("Pinned", text("★ yes")));
+        }
     }
 
+    if s.is_prod() || s.source.read_only {
+        lines.push(Line::from(""));
+    }
     if s.is_prod() {
         lines.push(Line::from(Span::styled(
             " ⚠ PROD host · asks before ssh / edit",
@@ -171,8 +181,8 @@ pub fn host_lines(
     }
     if s.source.read_only {
         lines.push(Line::from(Span::styled(
-            " 🔒 Read-only file · o: open in editor",
-            Style::default().fg(WARN),
+            format!(" {} Read-only file · o: open in editor", theme::BADGE_RO),
+            theme::badge_ro(),
         )));
     }
 
@@ -311,8 +321,8 @@ pub fn group_lines(
             lines.push(row("File", text(shown)));
             if g.read_only {
                 lines.push(Line::from(Span::styled(
-                    " 🔒 Read-only · hosts here open with o",
-                    Style::default().fg(WARN),
+                    format!(" {} Read-only · hosts here open with o", theme::BADGE_RO),
+                    theme::badge_ro(),
                 )));
             }
         }

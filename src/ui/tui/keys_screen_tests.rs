@@ -77,7 +77,8 @@ fn keys_screen_lists_type_agent_hosts_and_details() {
     let (mut app, _) = app();
     input::handle_key(&mut app, ch('K'));
     let text = screen(&mut app);
-    assert!(text.contains("Keys · ~/.ssh (4)"), "{text}");
+    assert!(text.contains("[2] Keys"), "{text}");
+    assert!(text.contains("~/.ssh · 4 keys"), "{text}");
     assert!(text.contains("/ filter"), "{text}");
     let ed = left(line_with(&text, "▶ id_ed25519"));
     assert!(ed.contains("ED25519") && ed.contains("● 4"), "{ed}");
@@ -226,7 +227,7 @@ fn filter_by_name_and_esc_clears_before_leaving() {
     input::handle_key(&mut app, ch('/'));
     type_str(&mut app, "rsa");
     let text = screen(&mut app);
-    assert!(text.contains("/ rsa_"), "{text}");
+    assert!(text.contains("/ rsa▏"), "{text}");
     assert!(
         !text.contains("id_ed25519") && text.contains("old_rsa"),
         "{text}"
@@ -304,4 +305,39 @@ fn empty_ssh_dir_says_how_to_create_a_key() {
     assert!(matches!(app.mode, ScreenMode::Keys(_)));
     input::handle_key(&mut app, ch('g'));
     assert!(matches!(app.mode, ScreenMode::ServerForm(_)));
+}
+
+#[test]
+fn tab_and_number_keys_switch_between_hosts_and_keys() {
+    let (mut app, _) = app();
+    assert!(matches!(app.mode, ScreenMode::Main));
+
+    // Tab and `2` open Keys from Main.
+    input::handle_key(&mut app, key(KeyCode::Tab));
+    assert!(matches!(app.mode, ScreenMode::Keys(_)));
+    let text = screen(&mut app);
+    assert!(text.contains("1 Hosts") && text.contains("[2] Keys"), "{text}");
+
+    // `1` closes Keys back to Main.
+    input::handle_key(&mut app, ch('1'));
+    assert!(matches!(app.mode, ScreenMode::Main));
+    let text = screen(&mut app);
+    assert!(text.contains("[1] Hosts") && text.contains("2 Keys"), "{text}");
+
+    // `2` opens Keys, and while filtering `1` types into the filter instead of switching tabs.
+    input::handle_key(&mut app, ch('2'));
+    assert!(matches!(app.mode, ScreenMode::Keys(_)));
+    input::handle_key(&mut app, ch('/'));
+    input::handle_key(&mut app, ch('1'));
+    match &app.mode {
+        ScreenMode::Keys(k) => {
+            assert!(k.filtering);
+            assert_eq!(k.filter, "1");
+        }
+        _ => panic!("expected Keys screen while filtering"),
+    }
+    input::handle_key(&mut app, key(KeyCode::Esc));
+    // First Esc clears filter; Tab returns to Main.
+    input::handle_key(&mut app, key(KeyCode::Tab));
+    assert!(matches!(app.mode, ScreenMode::Main));
 }

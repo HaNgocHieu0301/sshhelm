@@ -5,7 +5,9 @@
 //! app reads well on light and dark backgrounds. Never use `Color::Rgb` or
 //! `Color::Indexed` here or anywhere in the UI (a test enforces it).
 
-use ratatui::style::Color;
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::text::Line;
+use ratatui::widgets::{Block, BorderType, Borders};
 
 /// Success / info messages, active forward marker.
 pub const OK: Color = Color::Green;
@@ -19,6 +21,71 @@ pub const PROD: Color = Color::Red;
 pub const WARN: Color = Color::Yellow;
 /// Secondary text: source, host names in the tree, hints, unfocused borders.
 pub const DIM: Color = Color::DarkGray;
+
+pub const BORDER_TYPE: BorderType = BorderType::Rounded;
+pub const CURSOR: &str = "▏";
+pub const BADGE_RO: &str = "[RO]";
+pub const BADGE_FWD: &str = "[FWD]";
+
+pub fn dim() -> Style {
+    Style::default().fg(DIM)
+}
+
+pub fn border_focused() -> Style {
+    Style::default().fg(ACCENT)
+}
+
+pub fn border_unfocused() -> Style {
+    Style::default().fg(DIM)
+}
+
+pub fn title() -> Style {
+    Style::default().add_modifier(Modifier::BOLD)
+}
+
+pub fn key_cap() -> Style {
+    Style::default().add_modifier(Modifier::BOLD)
+}
+
+pub fn tab_active() -> Style {
+    Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)
+}
+
+pub fn tab_inactive() -> Style {
+    Style::default().fg(DIM)
+}
+
+pub fn cursor() -> Style {
+    Style::default().fg(ACCENT)
+}
+
+pub fn badge_ro() -> Style {
+    Style::default().fg(WARN)
+}
+
+pub fn badge_fwd() -> Style {
+    Style::default().fg(OK)
+}
+
+pub fn pane_block(title: impl Into<Line<'static>>, focused: bool) -> Block<'static> {
+    Block::default()
+        .borders(Borders::ALL)
+        .border_type(BORDER_TYPE)
+        .title(title)
+        .border_style(if focused {
+            border_focused()
+        } else {
+            border_unfocused()
+        })
+}
+
+pub fn modal_block(title: impl Into<Line<'static>>, border_color: Color) -> Block<'static> {
+    Block::default()
+        .borders(Borders::ALL)
+        .border_type(BORDER_TYPE)
+        .title(title)
+        .border_style(Style::default().fg(border_color))
+}
 
 #[cfg(test)]
 mod tests {

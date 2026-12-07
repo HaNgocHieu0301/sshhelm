@@ -42,9 +42,17 @@ pub fn render(f: &mut Frame, app: &mut AppState) {
 
     header::render(f, root[0], app);
 
+    let split = if form_open {
+        [Constraint::Percentage(38), Constraint::Percentage(62)]
+    } else if area.width < 110 {
+        [Constraint::Percentage(55), Constraint::Percentage(45)]
+    } else {
+        [Constraint::Percentage(50), Constraint::Percentage(50)]
+    };
+
     let content = Layout::default()
         .direction(Direction::Horizontal)
-        .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
+        .constraints(split)
         .split(root[1]);
 
     if let Some(k) = app.keys_view() {

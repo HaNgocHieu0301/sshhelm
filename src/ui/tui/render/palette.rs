@@ -4,11 +4,12 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Clear, Paragraph};
+use ratatui::widgets::{Clear, Paragraph};
 
 use super::super::palette::{self, Palette};
 use super::super::state::AppState;
-use super::super::theme::{ACCENT, DIM, WARN};
+use super::super::theme::{self, ACCENT, DIM, WARN};
+use super::popup;
 
 pub fn render(f: &mut Frame, area: Rect, app: &AppState, p: &Palette) {
     let items = p.items();
@@ -32,7 +33,8 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState, p: &Palette) {
                 " : ",
                 Style::default().fg(ACCENT).add_modifier(Modifier::BOLD),
             ),
-            Span::raw(format!("{}_", p.query)),
+            Span::raw(p.query.clone()),
+            Span::styled(theme::CURSOR, theme::cursor()),
         ]),
         Line::raw(""),
     ];
@@ -69,11 +71,10 @@ pub fn render(f: &mut Frame, area: Rect, app: &AppState, p: &Palette) {
         ]));
     }
     lines.push(Line::raw(""));
-    lines.push(Line::styled(" ⏎ run   ↑↓ choose   Esc close", dim));
+    let mut hint = popup::hints(&[("⏎", "run"), ("↑↓", "choose"), ("Esc", "close")]);
+    hint.spans.insert(0, Span::raw(" "));
+    lines.push(hint);
 
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(" Commands ")
-        .border_style(Style::default().fg(ACCENT));
+    let block = theme::modal_block(" Commands ", ACCENT);
     f.render_widget(Paragraph::new(lines).block(block), popup);
 }

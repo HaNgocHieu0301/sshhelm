@@ -98,7 +98,7 @@ fn host_with_many_tags_is_in_every_group_with_the_same_details() {
     let b = app.selected_server().unwrap();
     assert_eq!(a.alias, b.alias);
     let s = screen(&mut app);
-    assert!(s.contains("┌ web-01 "), "details title is the alias: {s}");
+    assert!(s.contains("╭ web-01 "), "details title is the alias: {s}");
     assert!(s.contains("Jump      bastion"));
     assert!(s.contains("Forwards  L 8080:localhost:80"));
     assert!(s.contains("⚠ PROD host"));

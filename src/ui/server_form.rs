@@ -21,7 +21,7 @@ use crate::key_files::{
 };
 use crate::ssh_config_file::crud::{DEFAULT_INDENT, create_host_from_server_indented};
 use crate::ui::field_help::get_field_help;
-use crate::ui::tui::theme::{ACCENT, DIM, ERR, WARN};
+use crate::ui::tui::theme::{self, ACCENT, DIM, ERR, WARN};
 use crate::ui::validation::{FieldValidator, get_field_validators};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1376,6 +1376,7 @@ impl ServerForm {
         };
         let block = Block::default()
             .borders(Borders::ALL)
+            .border_type(theme::BORDER_TYPE)
             .title(Span::styled(
                 title,
                 Style::default().add_modifier(Modifier::BOLD),
@@ -1480,7 +1481,7 @@ impl ServerForm {
                             spans.push(Span::raw(tail));
                         }
                     }
-                    None => spans.push(Span::styled("_", Style::default().fg(ACCENT))),
+                    None => spans.push(Span::styled(theme::CURSOR, theme::cursor())),
                 }
             } else if !shown.is_empty() {
                 spans.push(Span::raw(shown));
@@ -1600,6 +1601,7 @@ impl ServerForm {
         };
         let block = Block::default()
             .borders(Borders::ALL)
+            .border_type(theme::BORDER_TYPE)
             .title(title)
             .border_style(Style::default().fg(DIM));
         let lines: Vec<Line> = preview
@@ -1711,25 +1713,6 @@ impl ServerForm {
             Line::from(spans)
         }
     }
-}
-
-pub fn centered_rect(percent_x: u16, percent_y: u16, r: Rect) -> Rect {
-    let popup_layout = Layout::default()
-        .direction(Direction::Vertical)
-        .constraints([
-            Constraint::Percentage((100 - percent_y) / 2),
-            Constraint::Percentage(percent_y),
-            Constraint::Percentage((100 - percent_y) / 2),
-        ])
-        .split(r);
-    Layout::default()
-        .direction(Direction::Horizontal)
-        .constraints([
-            Constraint::Percentage((100 - percent_x) / 2),
-            Constraint::Percentage(percent_x),
-            Constraint::Percentage((100 - percent_x) / 2),
-        ])
-        .split(popup_layout[1])[1]
 }
 
 #[cfg(test)]

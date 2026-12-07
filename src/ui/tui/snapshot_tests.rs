@@ -505,20 +505,19 @@ fn read_only_host_from_include() {
     assert!(app.select_alias("dev-box"));
     let ro = frame(&mut app);
     assert!(ro.contains("Source    ~/.orbstack/ssh/config:7"), "{ro}");
-    assert!(ro.contains("🔒") && ro.contains("Read-only file · o: open in editor"));
+    assert!(ro.contains("[RO]") && ro.contains("Read-only file · o: open in editor"));
     assert!(
         ro.contains("o open source") && !ro.contains("e edit") && !ro.contains("d delete"),
         "{ro}"
     );
 
-    // By file: the Include file is its own group with 🔒.
+    // By file: the Include file is its own group with [RO].
     input::handle_key(&mut app, ch('v'));
     let by_file = frame(&mut app);
     assert!(by_file.contains("Servers · by file"), "{by_file}");
     assert!(by_file.contains("▾ ~/.ssh/config (3)"), "{by_file}");
-    // (a wide emoji takes two cells, so the dump has an extra space after 🔒)
-    assert!(by_file.contains("▾ ~/.orbstack/ssh/config 🔒"), "{by_file}");
-    assert!(!by_file.contains("~/.ssh/config 🔒"), "{by_file}");
+    assert!(by_file.contains("▾ ~/.orbstack/ssh/config [RO]"), "{by_file}");
+    assert!(!by_file.contains("~/.ssh/config [RO]"), "{by_file}");
     assert_eq!(app.selected_server().unwrap().alias, "dev-box");
     input::handle_key(&mut app, ch('v'));
 
@@ -585,7 +584,7 @@ fn search_matches_letters_in_order_and_shows_on_the_tree() {
     }
     let s = dump(term.draw(|f| render::render(f, &mut app)).unwrap().buffer);
     assert!(s.contains("dev-box") && !s.contains("db-01"), "{s}");
-    assert!(s.contains("└ / dvb▏"), "prompt on the tree border: {s}");
+    assert!(s.contains("╰ / dvb▏"), "prompt on the tree border: {s}");
 }
 
 /// Keys: fingerprints are cached, and a slow `ssh-keygen` does not hold the UI.
@@ -619,10 +618,11 @@ fn keys_screen_caches_fingerprints_and_loads_slow_ones_in_background() {
     let mut term = terminal(100, 20);
     let mut screen =
         |app: &mut AppState| dump(term.draw(|f| render::render(f, app)).unwrap().buffer);
+    let s = screen(&mut app);
     assert!(
-        screen(&mut app).contains("id_ed25519         …"),
-        "{}",
-        screen(&mut app)
+        s.lines()
+            .any(|l| l.contains("id_ed25519") && l.contains('…')),
+        "{s}"
     );
     let deadline = std::time::Instant::now() + Duration::from_secs(5);
     while app.keys_pending.is_some() && std::time::Instant::now() < deadline {

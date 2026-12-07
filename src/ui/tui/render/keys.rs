@@ -4,12 +4,11 @@ use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Paragraph};
+use ratatui::widgets::Paragraph;
 
 use super::super::keys::{Agent, KeyRow, KeysState};
-use super::super::theme::{ACCENT, DIM, OK, WARN};
+use super::super::theme::{self, ACCENT, DIM, OK, WARN};
 
-const NAME_W: usize = 18;
 const TYPE_W: usize = 9;
 /// Hosts named in "Used by" before `+N`.
 const USED_BY_MAX: usize = 3;
@@ -50,7 +49,7 @@ pub fn used_by(hosts: &[String]) -> String {
     }
 }
 
-fn row_line(keys: &KeysState, k: &KeyRow, selected: bool) -> Line<'static> {
+fn row_line(keys: &KeysState, k: &KeyRow, selected: bool, name_w: usize) -> Line<'static> {
     let type_style = if k.has_pub {
         Style::default()
     } else {
@@ -66,9 +65,19 @@ fn row_line(keys: &KeysState, k: &KeyRow, selected: bool) -> Line<'static> {
     } else {
         Span::raw(k.hosts.len().to_string())
     };
-    let mut line = Line::from(vec![
-        Span::raw(if selected { "▶ " } else { "  " }),
-        Span::raw(fit(k.name(), NAME_W)),
+    let name_style = if selected {
+        Style::default().add_modifier(Modifier::BOLD)
+    } else {
+        Style::default()
+    };
+    let marker = if selected {
+        Span::styled("▶ ", Style::default().fg(ACCENT).add_modifier(Modifier::BOLD))
+    } else {
+        Span::raw("  ")
+    };
+    Line::from(vec![
+        marker,
+        Span::styled(fit(k.name(), name_w), name_style),
         Span::raw(" "),
         Span::styled(fit(&type_short(k), TYPE_W), type_style),
         if k.is_weak() {
@@ -78,18 +87,11 @@ fn row_line(keys: &KeysState, k: &KeyRow, selected: bool) -> Line<'static> {
         },
         agent,
         count,
-    ]);
-    if selected {
-        line = line.style(Style::default().add_modifier(Modifier::REVERSED));
-    }
-    line
+    ])
 }
 
 fn list(f: &mut Frame, area: Rect, keys: &KeysState) {
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_style(Style::default().fg(ACCENT))
-        .title(" Keys ");
+    let block = theme::pane_block(" Keys ", true);
     let inner = block.inner(area);
     let visible = keys.visible();
     let mut lines = Vec::new();
@@ -105,9 +107,10 @@ fn list(f: &mut Frame, area: Rect, keys: &KeysState) {
         )));
     } else {
         let height = (inner.height as usize).max(1);
+        let name_w = (inner.width as usize).saturating_sub(18).clamp(12, 36);
         let start = keys.idx.saturating_sub(height - 1);
         for (i, k) in visible.iter().enumerate().skip(start).take(height) {
-            lines.push(row_line(keys, k, i == keys.idx));
+            lines.push(row_line(keys, k, i == keys.idx, name_w));
         }
     }
     f.render_widget(Paragraph::new(lines).block(block), area);
@@ -115,16 +118,11 @@ fn list(f: &mut Frame, area: Rect, keys: &KeysState) {
 
 fn details(f: &mut Frame, area: Rect, keys: &KeysState) {
     let Some(k) = keys.selected() else {
-        let block = Block::default()
-            .borders(Borders::ALL)
-            .border_style(Style::default().fg(DIM));
+        let block = theme::pane_block("", false);
         f.render_widget(block, area);
         return;
     };
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_style(Style::default().fg(DIM))
-        .title(format!(" {} ", k.name()));
+    let block = theme::pane_block(format!(" {} ", k.name()), false);
     let inner_w = block.inner(area).width as usize;
     let dim = Style::default().fg(DIM);
     let row = |label: &str, value: Span<'static>| {

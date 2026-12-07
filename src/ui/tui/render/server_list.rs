@@ -4,7 +4,7 @@ use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, List, ListItem, Paragraph, Wrap};
+use ratatui::widgets::{HighlightSpacing, List, ListItem, Paragraph, Wrap};
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::domain::{Server, is_prod_tag};
@@ -14,7 +14,7 @@ use crate::ui::server_form::ServerFormMode;
 
 use super::super::ping::{self, PingStatus};
 use super::super::state::{AppState, ScreenMode};
-use super::super::theme::{ACCENT, DIM, ERR, OK, PROD, WARN};
+use super::super::theme::{self, ACCENT, DIM, ERR, OK, PROD, WARN};
 
 pub fn render(f: &mut Frame, area: Rect, app: &mut AppState) {
     let form_open = matches!(app.mode, ScreenMode::ServerForm(_));
@@ -22,18 +22,18 @@ pub fn render(f: &mut Frame, area: Rect, app: &mut AppState) {
         &app.mode,
         ScreenMode::ServerForm(form) if form.mode == ServerFormMode::Add
     );
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(Line::from(vec![
+    let block = theme::pane_block(
+        Line::from(vec![
             Span::styled(
                 format!(" Servers · {} ", app.tree.mode.label()),
-                Style::default().add_modifier(Modifier::BOLD),
+                theme::title(),
             ),
             Span::raw("─ "),
-            Span::styled("v", Style::default().fg(DIM)),
+            Span::styled("v", theme::dim()),
             Span::raw(" "),
-        ]))
-        .border_style(Style::default().fg(if form_open { DIM } else { ACCENT }));
+        ]),
+        !form_open,
+    );
     let block = match search_prompt(app) {
         Some(prompt) => block.title_bottom(prompt),
         None => block,
@@ -73,10 +73,7 @@ pub fn render(f: &mut Frame, area: Rect, app: &mut AppState) {
         .map(|row| match *row {
             Row::Group(g) => {
                 let group = &app.tree.groups[g];
-                let counts = app
-                    .pings
-                    .counts(group.hosts.iter().map(|&i| app.servers[i].alias.as_str()));
-                group_item(group, app.tree.is_expanded(g), counts)
+                group_item(group, app.tree.is_expanded(g))
             }
             Row::Host { server, .. } => {
                 let s = &app.servers[server];
@@ -89,7 +86,7 @@ pub fn render(f: &mut Frame, area: Rect, app: &mut AppState) {
     let saved = app.list_state.selected();
     if adding {
         items.push(ListItem::new(Span::styled(
-            "   + (new host)",
+            "  + (new host)",
             Style::default().fg(ACCENT),
         )));
         app.list_state.select(Some(items.len().saturating_sub(1)));
@@ -97,7 +94,9 @@ pub fn render(f: &mut Frame, area: Rect, app: &mut AppState) {
 
     let list = List::new(items)
         .block(block)
-        .highlight_style(Style::default().add_modifier(Modifier::REVERSED));
+        .highlight_symbol("▌")
+        .highlight_spacing(HighlightSpacing::Always)
+        .highlight_style(Style::default().add_modifier(Modifier::BOLD));
     f.render_stateful_widget(list, area, &mut app.list_state);
     if adding {
         app.list_state.select(saved);
@@ -119,7 +118,7 @@ fn search_prompt(app: &AppState) -> Option<Line<'static>> {
     ];
     if typing {
         spans.push(Span::raw(app.search_query.clone()));
-        spans.push(Span::styled("▏", Style::default().fg(ACCENT)));
+        spans.push(Span::styled(theme::CURSOR, theme::cursor()));
     } else {
         spans.push(Span::styled(
             app.search_query.clone(),
@@ -139,7 +138,7 @@ fn search_terms(query: &str) -> Vec<String> {
         .collect()
 }
 
-fn group_item(g: &Group, expanded: bool, (online, down): (usize, usize)) -> ListItem<'static> {
+fn group_item(g: &Group, expanded: bool) -> ListItem<'static> {
     let arrow = if expanded { "▾" } else { "▸" };
     let prod = matches!(&g.key, GroupKey::Tag(t) if is_prod_tag(t));
     let style = if prod {
@@ -147,9 +146,12 @@ fn group_item(g: &Group, expanded: bool, (online, down): (usize, usize)) -> List
     } else {
         Style::default().add_modifier(Modifier::BOLD)
     };
-    let mut spans = vec![Span::styled(format!(" {arrow} {}", g.label), style)];
+    let mut spans = vec![Span::styled(format!("{arrow} {}", g.label), style)];
     if g.read_only {
-        spans.push(Span::raw(" 🔒"));
+        spans.push(Span::styled(
+            format!(" {}", theme::BADGE_RO),
+            theme::badge_ro(),
+        ));
     }
     if g.error.is_some() {
         spans.push(Span::styled(" ⚠", Style::default().fg(PROD)));
@@ -159,15 +161,6 @@ fn group_item(g: &Group, expanded: bool, (online, down): (usize, usize)) -> List
             format!(" ({})", g.hosts.len()),
             Style::default().fg(DIM),
         ));
-    }
-    if online > 0 {
-        spans.push(Span::styled(
-            format!("  ●{online}"),
-            Style::default().fg(OK),
-        ));
-    }
-    if down > 0 {
-        spans.push(Span::styled(format!("  ○{down}"), Style::default().fg(ERR)));
     }
     ListItem::new(Line::from(spans))
 }
@@ -214,7 +207,7 @@ pub struct Columns {
 
 const PREFIX_W: usize = 5;
 const STATUS_W: usize = 8;
-const FORWARD_W: usize = 2;
+const FORWARD_W: usize = 6;
 const MIN_HOST_W: usize = 8;
 
 impl Columns {
@@ -282,7 +275,7 @@ fn host_item(
         Style::default()
     };
     let mut spans = vec![
-        Span::raw("   "),
+        Span::raw("  "),
         Span::styled(ping.dot, Style::default().fg(ping.color)),
         Span::raw(" "),
     ];
@@ -304,7 +297,10 @@ fn host_item(
         Style::default().fg(ping.color),
     ));
     if forwarding {
-        spans.push(Span::styled(" Ⓕ", Style::default().fg(OK)));
+        spans.push(Span::styled(
+            format!(" {}", theme::BADGE_FWD),
+            theme::badge_fwd(),
+        ));
     }
     ListItem::new(Line::from(spans))
 }

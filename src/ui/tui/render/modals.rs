@@ -5,14 +5,14 @@ use ratatui::Frame;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Clear, Padding, Paragraph, Wrap};
+use ratatui::widgets::{Block, Clear, Padding, Paragraph, Wrap};
 
 use crate::domain::Server;
 
 use super::super::input::port_forward::build_forward_args;
 use super::super::ssh_error::SshErrorInfo;
 use super::super::state::{PortForwardForm, ProdAction, ScreenMode};
-use super::super::theme::{ACCENT, DIM, ERR, PROD, WARN};
+use super::super::theme::{self, ACCENT, DIM, ERR, PROD, WARN};
 use super::popup;
 
 pub fn render(f: &mut Frame, area: Rect, mode: &ScreenMode) {
@@ -102,14 +102,11 @@ fn delete_confirm(f: &mut Frame, area: Rect, srv: &Server) {
         "The config is backed up before the Host block is removed.",
         Style::default().fg(DIM),
     ));
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title(
-            format!("Delete {}", srv.alias),
-            Style::default().fg(color),
-        ))
-        .title_alignment(Alignment::Center)
-        .border_style(Style::default().fg(color));
+    let block = theme::modal_block(
+        title(format!("Delete {}", srv.alias), Style::default().fg(color)),
+        color,
+    )
+    .title_alignment(Alignment::Center);
     let hints = popup::hints(&[("d", "delete"), ("Esc", "cancel")]);
     show(f, area, 56, block, body, hints, Alignment::Center);
 }
@@ -119,17 +116,14 @@ fn edit_tags(f: &mut Frame, area: Rect, server: &Server, input: &str) {
         Line::from(vec![
             Span::styled("Tags  ", Style::default().fg(DIM)),
             Span::raw(input.to_string()),
-            Span::styled("▏", Style::default().fg(ACCENT)),
+            Span::styled(theme::CURSOR, theme::cursor()),
         ]),
         Line::styled(
             "comma-separated · `prod` asks before ssh / edit",
             Style::default().fg(DIM),
         ),
     ];
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title(format!("Tags · {}", server.alias), Style::default()))
-        .border_style(Style::default().fg(ACCENT));
+    let block = theme::modal_block(title(format!("Tags · {}", server.alias), Style::default()), ACCENT);
     let hints = popup::hints(&[("⏎", "save"), ("Ctrl+U", "clear"), ("Esc", "cancel")]);
     show(f, area, 56, block, body, hints, Alignment::Left);
 }
@@ -168,7 +162,7 @@ fn port_forward(f: &mut Frame, area: Rect, pf: &PortForwardForm) {
             spans.push(Span::raw(value));
         }
         if focused && enabled && !matches!(label, "Type" | "Mode") {
-            spans.push(Span::styled("▏", Style::default().fg(ACCENT)));
+            spans.push(Span::styled(theme::CURSOR, theme::cursor()));
         }
         body.push(Line::from(spans));
     }
@@ -188,13 +182,10 @@ fn port_forward(f: &mut Frame, area: Rect, pf: &PortForwardForm) {
         }
         Err(e) => Line::styled(e, Style::default().fg(WARN)),
     });
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title(
-            format!("Port forward · {}", pf.server.alias),
-            Style::default(),
-        ))
-        .border_style(Style::default().fg(ACCENT));
+    let block = theme::modal_block(
+        title(format!("Port forward · {}", pf.server.alias), Style::default()),
+        ACCENT,
+    );
     let hints = popup::hints(&[
         ("⏎", "start"),
         ("↑↓", "field"),
@@ -212,14 +203,11 @@ fn confirm_prod(f: &mut Frame, area: Rect, srv: &Server, action: &ProdAction) {
         Line::raw(format!("{} {}?", action.verb(), srv.alias)),
         Line::styled(target(srv), Style::default().fg(DIM)),
     ];
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title(
-            format!("PROD · {}", srv.alias),
-            Style::default().fg(PROD),
-        ))
-        .title_alignment(Alignment::Center)
-        .border_style(Style::default().fg(PROD));
+    let block = theme::modal_block(
+        title(format!("PROD · {}", srv.alias), Style::default().fg(PROD)),
+        PROD,
+    )
+    .title_alignment(Alignment::Center);
     // `n` cancels too, Enter is ignored (see input::modals::confirm_prod).
     let hints = popup::hints(&[("y", "continue"), ("Esc", "cancel")]);
     show(f, area, 56, block, body, hints, Alignment::Center);
@@ -227,10 +215,7 @@ fn confirm_prod(f: &mut Frame, area: Rect, srv: &Server, action: &ProdAction) {
 
 fn error(f: &mut Frame, area: Rect, msg: &str) {
     let body = msg.lines().map(|l| Line::raw(l.to_string())).collect();
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title("Error".into(), Style::default().fg(ERR)))
-        .border_style(Style::default().fg(ERR));
+    let block = theme::modal_block(title("Error".into(), Style::default().fg(ERR)), ERR);
     let hints = popup::hints(&[("⏎/Esc", "close")]);
     show(f, area, 60, block, body, hints, Alignment::Left);
 }
@@ -249,13 +234,13 @@ fn ssh_error(f: &mut Frame, area: Rect, info: &SshErrorInfo) {
     for l in shown {
         body.push(Line::styled(l, Style::default().fg(ERR)));
     }
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .title(title(
+    let block = theme::modal_block(
+        title(
             format!("Can't connect to {}", info.alias),
             Style::default().fg(ERR),
-        ))
-        .border_style(Style::default().fg(ERR));
+        ),
+        ERR,
+    );
     let hints = popup::hints(&[("r", "retry"), ("c", "copy"), ("⏎/Esc", "close")]);
     show(f, area, 76, block, body, hints, Alignment::Left);
 }

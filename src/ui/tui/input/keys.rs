@@ -40,7 +40,9 @@ pub fn handle(app: &mut AppState, keys: &mut KeysState, key: KeyEvent) -> Step {
             keys.idx = 0;
             None
         }
-        KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('K') => Some(app.close_keys()),
+        KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char('K') | KeyCode::Tab | KeyCode::Char('1') => {
+            Some(app.close_keys())
+        }
         KeyCode::Char('/') => {
             keys.filtering = true;
             None
